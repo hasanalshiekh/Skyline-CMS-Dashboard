@@ -117,6 +117,10 @@
                             <i class="fas fa-robot"></i>
                         </button>
                         
+                        <button class="demo-show-btn" onclick="showDemoButton()" title="إظهار كبسة Demo">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        
                         <!-- Notifications Dropdown -->
                         <div class="notifications-dropdown" id="notificationsDropdown">
                             <div class="dropdown-header">
@@ -632,6 +636,28 @@
              </div>
          </div>
     </div>
+
+         <!-- Floating Demo Button -->
+         <div class="floating-demo-btn" id="floatingDemoBtn">
+             <div class="demo-drag-handle" id="demoDragHandle">
+                 <div class="demo-icon">
+                     <i class="fas fa-rocket"></i>
+                 </div>
+                 <div class="demo-info">
+                     <h4>Demo Mode</h4>
+                     <p>وضع العرض التجريبي</p>
+                 </div>
+                 <div class="demo-controls">
+                     <label class="demo-toggle-switch">
+                         <input type="checkbox" id="demoToggleSwitch" onchange="toggleDemoMode()">
+                         <span class="toggle-slider"></span>
+                     </label>
+                     <button class="demo-close" onclick="closeDemoButton()">
+                         <i class="fas fa-times"></i>
+                     </button>
+                 </div>
+             </div>
+         </div>
 
          <!-- Modals -->
      <div class="modal-overlay" id="modalOverlay" onclick="closeAllModals()">

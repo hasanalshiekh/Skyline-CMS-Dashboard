@@ -174,6 +174,9 @@ function initializeDashboard() {
     // Initialize chatbot
     initializeChatbot();
     
+    // Initialize demo button
+    initializeDemoButton();
+    
     // Show default section (analytics)
     showSection('analytics');
     
@@ -294,9 +297,18 @@ function updateBreadcrumb(sectionName) {
 
 // Demo Mode Toggle
 function toggleDemoMode() {
-    demoMode = !demoMode;
-    updateDemoData();
-    showNotification(demoMode ? 'تم تفعيل الوضع التجريبي' : 'تم إلغاء الوضع التجريبي', 'info');
+    const demoModeCheckbox = document.getElementById('demoMode');
+    const demoToggleSwitch = document.getElementById('demoToggleSwitch');
+    
+    if (demoModeCheckbox && demoToggleSwitch) {
+        // Sync both toggles
+        demoModeCheckbox.checked = demoToggleSwitch.checked;
+        demoToggleSwitch.checked = demoModeCheckbox.checked;
+        
+        demoMode = demoModeCheckbox.checked;
+        updateDemoData();
+        showNotification(demoMode ? 'تم تفعيل الوضع التجريبي' : 'تم إلغاء الوضع التجريبي', 'info');
+    }
 }
 
 function updateDemoData() {
@@ -917,6 +929,116 @@ function showChatbot() {
         // Remove closed state
         localStorage.removeItem('chatbotClosed');
     }
+}
+
+// Demo Button Functions
+function showDemoButton() {
+    const demoBtn = document.getElementById('floatingDemoBtn');
+    if (demoBtn) {
+        demoBtn.style.display = 'block';
+        // Remove closed state
+        localStorage.removeItem('demoBtnClosed');
+    }
+}
+
+function closeDemoButton() {
+    const demoBtn = document.getElementById('floatingDemoBtn');
+    if (demoBtn) {
+        demoBtn.style.display = 'none';
+        // Save closed state
+        localStorage.setItem('demoBtnClosed', 'true');
+    }
+}
+
+function initializeDemoButton() {
+    const demoBtn = document.getElementById('floatingDemoBtn');
+    const dragHandle = document.getElementById('demoDragHandle');
+    
+    if (!demoBtn || !dragHandle) return;
+    
+    let isDragging = false;
+    let currentX;
+    let currentY;
+    let initialX;
+    let initialY;
+    let xOffset = 0;
+    let yOffset = 0;
+    
+    // Load saved position
+    const savedPosition = localStorage.getItem('demoBtnPosition');
+    if (savedPosition) {
+        const position = JSON.parse(savedPosition);
+        xOffset = position.x;
+        yOffset = position.y;
+        setTranslate(xOffset, yOffset, demoBtn);
+    }
+    
+    // Check if demo button was closed
+    const isClosed = localStorage.getItem('demoBtnClosed');
+    if (isClosed === 'true') {
+        demoBtn.style.display = 'none';
+    }
+    
+    function dragStart(e) {
+        if (e.type === "touchstart") {
+            initialX = e.touches[0].clientX - xOffset;
+            initialY = e.touches[0].clientY - yOffset;
+        } else {
+            initialX = e.clientX - xOffset;
+            initialY = e.clientY - yOffset;
+        }
+        
+        if (e.target === dragHandle || dragHandle.contains(e.target)) {
+            isDragging = true;
+            demoBtn.classList.add('dragging');
+        }
+    }
+    
+    function dragEnd(e) {
+        initialX = currentX;
+        initialY = currentY;
+        isDragging = false;
+        demoBtn.classList.remove('dragging');
+        
+        // Save position
+        localStorage.setItem('demoBtnPosition', JSON.stringify({
+            x: xOffset,
+            y: yOffset
+        }));
+    }
+    
+    function drag(e) {
+        if (isDragging) {
+            e.preventDefault();
+            
+            if (e.type === "touchmove") {
+                currentX = e.touches[0].clientX - initialX;
+                currentY = e.touches[0].clientY - initialY;
+            } else {
+                currentX = e.clientX - initialX;
+                currentY = e.clientY - initialY;
+            }
+            
+            xOffset = currentX;
+            yOffset = currentY;
+            
+            setTranslate(currentX, currentY, demoBtn);
+        }
+    }
+    
+    function setTranslate(xPos, yPos, el) {
+        el.style.transform = `translate3d(${xPos}px, ${yPos}px, 0)`;
+    }
+    
+    // Mouse events
+    dragHandle.addEventListener("mousedown", dragStart);
+    document.addEventListener("mousemove", drag);
+    document.addEventListener("mouseup", dragEnd);
+    
+    // Touch events
+    dragHandle.addEventListener("touchstart", dragStart, false);
+    document.addEventListener("touchmove", drag, false);
+    document.addEventListener("touchend", dragEnd, false);
 }
 
 function handleChatInput(event) {
