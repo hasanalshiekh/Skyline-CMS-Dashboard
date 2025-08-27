@@ -69,6 +69,8 @@
             </div>
         </div>
         
+
+        
         <div class="test-section">
             <h2 class="test-title">اختبار التصميم</h2>
             <div id="design-test-result" class="test-result test-info">
@@ -179,25 +181,46 @@
             }
         }
         
+
+        
         function testDesign() {
             const result = document.getElementById('design-test-result');
             
             try {
                 // Test if profile menu has modern styling
                 const profileMenu = document.querySelector('.profile-menu');
+                const languageSwitcher = document.querySelector('.language-switcher');
+                const searchBox = document.querySelector('.search-box');
+                
                 if (!profileMenu) {
                     result.className = 'test-result test-fail';
                     result.textContent = '❌ قائمة الملف الشخصي غير موجودة';
                     return;
                 }
                 
-                const computedStyle = window.getComputedStyle(profileMenu);
-                const hasBorderRadius = computedStyle.borderRadius !== '0px';
-                const hasTransition = computedStyle.transition !== 'all 0s ease 0s';
+                if (!languageSwitcher) {
+                    result.className = 'test-result test-fail';
+                    result.textContent = '❌ مبدل اللغة غير موجود';
+                    return;
+                }
                 
-                if (hasBorderRadius && hasTransition) {
+                if (!searchBox) {
+                    result.className = 'test-result test-fail';
+                    result.textContent = '❌ صندوق البحث غير موجود';
+                    return;
+                }
+                
+                const profileStyle = window.getComputedStyle(profileMenu);
+                const langStyle = window.getComputedStyle(languageSwitcher);
+                const searchStyle = window.getComputedStyle(searchBox);
+                
+                const hasBorderRadius = profileStyle.borderRadius !== '0px' && searchStyle.borderRadius !== '0px';
+                const hasTransition = profileStyle.transition !== 'all 0s ease 0s' && searchStyle.transition !== 'all 0s ease 0s';
+                const hasBackdropFilter = profileStyle.backdropFilter !== 'none' && searchStyle.backdropFilter !== 'none';
+                
+                if (hasBorderRadius && hasTransition && hasBackdropFilter) {
                     result.className = 'test-result test-pass';
-                    result.textContent = '✅ تصميم الناف بار حديث وجميل';
+                    result.textContent = '✅ تصميم الناف بار عصري وجذاب مع دعم كامل للغتين';
                 } else {
                     result.className = 'test-result test-fail';
                     result.textContent = '❌ تصميم الناف بار يحتاج تحسين';

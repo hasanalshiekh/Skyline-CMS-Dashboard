@@ -1245,6 +1245,7 @@ function updateLanguageButtons() {
 // Toggle user menu dropdown
 function toggleUserMenu() {
     const dropdown = document.getElementById('profileDropdown');
+    
     if (dropdown) {
         dropdown.classList.toggle('show');
     }
@@ -1253,6 +1254,7 @@ function toggleUserMenu() {
 // Setup logout menu functionality
 function setupLogoutMenu() {
     const profileMenu = document.querySelector('.profile-menu');
+    
     if (!profileMenu) return;
     
     // Update user info in dropdown
@@ -1269,11 +1271,10 @@ function setupLogoutMenu() {
     
     // Close dropdown when clicking outside
     document.addEventListener('click', function(e) {
-        const dropdown = document.getElementById('profileDropdown');
-        const profileMenu = document.querySelector('.profile-menu');
+        const profileDropdown = document.getElementById('profileDropdown');
         
-        if (dropdown && !profileMenu.contains(e.target) && !dropdown.contains(e.target)) {
-            dropdown.classList.remove('show');
+        if (profileDropdown && !profileMenu.contains(e.target) && !profileDropdown.contains(e.target)) {
+            profileDropdown.classList.remove('show');
         }
     });
 }
