@@ -177,8 +177,8 @@ function initializeDashboard() {
     // Initialize demo button
     initializeDemoButton();
     
-    // Show default section (analytics)
-    showSection('analytics');
+    // Show default section (dashboard)
+    showSection('dashboard');
     
     // Setup analytics date picker
     setupAnalyticsDatePicker();
