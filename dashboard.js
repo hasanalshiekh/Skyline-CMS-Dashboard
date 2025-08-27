@@ -1567,20 +1567,5 @@ function setupLogoutMenu() {
     });
 }
 
-// Home page navigation functions
-function navigateToDashboard() {
-    window.location.href = 'dashboard.html';
-}
 
-function navigateToAnalytics() {
-    window.location.href = 'dashboard.html#analytics';
-}
-
-function navigateToProfile() {
-    showNotification('سيتم إضافة صفحة الملف الشخصي قريباً', 'info');
-}
-
-function navigateToSettings() {
-    showNotification('سيتم إضافة صفحة الإعدادات قريباً', 'info');
-}
 

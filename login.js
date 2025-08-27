@@ -94,9 +94,9 @@ function authenticateUser(username, password, rememberMe) {
         // Show success message
         showSuccessMessage();
         
-        // Redirect to home page
+        // Redirect to dashboard
         setTimeout(() => {
-            window.location.href = 'index.html';
+            window.location.href = 'dashboard.html';
         }, 1500);
         
     } else {
@@ -126,8 +126,8 @@ function checkExistingSession() {
     const session = getSession();
     
     if (session) {
-        // User is already logged in, redirect to home page
-        window.location.href = 'index.html';
+        // User is already logged in, redirect to dashboard
+        window.location.href = 'dashboard.html';
     }
 }
 
