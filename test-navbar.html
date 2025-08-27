@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar Test - SkylineWeb</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: var(--bg-primary);
+            font-family: 'Cairo', sans-serif;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .test-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .test-title {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        .test-result {
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin: 1rem 0;
+        }
+        .test-pass {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+        }
+        .test-fail {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+        .test-info {
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            color: #0ea5e9;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 class="test-title">اختبار الناف بار الجديد</h1>
+        
+        <div class="test-section">
+            <h2 class="test-title">اختبار القائمة المنسدلة</h2>
+            <div id="dropdown-test-result" class="test-result test-info">
+                جاري اختبار القائمة المنسدلة...
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">اختبار وظيفة تسجيل الخروج</h2>
+            <div id="logout-test-result" class="test-result test-info">
+                جاري اختبار وظيفة تسجيل الخروج...
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">اختبار التصميم</h2>
+            <div id="design-test-result" class="test-result test-info">
+                جاري اختبار التصميم...
+            </div>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script>
+        // Mock user data for testing
+        const mockUser = {
+            name: "أحمد محمد",
+            role: "admin",
+            permissions: ["users", "analytics", "payments", "settings"]
+        };
+        
+        // Mock localStorage
+        localStorage.setItem('skylineSession', JSON.stringify(mockUser));
+        
+        // Test functions
+        function testDropdown() {
+            const result = document.getElementById('dropdown-test-result');
+            
+            try {
+                // Test if profile menu exists
+                const profileMenu = document.querySelector('.profile-menu');
+                if (!profileMenu) {
+                    result.className = 'test-result test-fail';
+                    result.textContent = '❌ لم يتم العثور على قائمة الملف الشخصي';
+                    return;
+                }
+                
+                // Test if dropdown exists
+                const dropdown = document.getElementById('profileDropdown');
+                if (!dropdown) {
+                    result.className = 'test-result test-fail';
+                    result.textContent = '❌ لم يتم العثور على القائمة المنسدلة';
+                    return;
+                }
+                
+                // Test dropdown toggle
+                const initialState = dropdown.classList.contains('show');
+                toggleUserMenu();
+                const afterToggle = dropdown.classList.contains('show');
+                
+                if (initialState !== afterToggle) {
+                    result.className = 'test-result test-pass';
+                    result.textContent = '✅ القائمة المنسدلة تعمل بشكل صحيح';
+                } else {
+                    result.className = 'test-result test-fail';
+                    result.textContent = '❌ القائمة المنسدلة لا تعمل بشكل صحيح';
+                }
+                
+            } catch (error) {
+                result.className = 'test-result test-fail';
+                result.textContent = `❌ خطأ في اختبار القائمة المنسدلة: ${error.message}`;
+            }
+        }
+        
+        function testLogout() {
+            const result = document.getElementById('logout-test-result');
+            
+            try {
+                // Test if logout function exists
+                if (typeof logout !== 'function') {
+                    result.className = 'test-result test-fail';
+                    result.textContent = '❌ وظيفة تسجيل الخروج غير موجودة';
+                    return;
+                }
+                
+                // Test if logout button exists
+                const logoutBtn = document.querySelector('.logout-btn');
+                if (!logoutBtn) {
+                    result.className = 'test-result test-fail';
+                    result.textContent = '❌ زر تسجيل الخروج غير موجود';
+                    return;
+                }
+                
+                // Test logout functionality (without actually logging out)
+                const originalHref = window.location.href;
+                const originalLocalStorage = localStorage.getItem('skylineSession');
+                
+                // Mock window.location.href
+                let redirected = false;
+                Object.defineProperty(window.location, 'href', {
+                    set: function(value) {
+                        redirected = true;
+                    },
+                    get: function() {
+                        return originalHref;
+                    }
+                });
+                
+                logout();
+                
+                if (redirected) {
+                    result.className = 'test-result test-pass';
+                    result.textContent = '✅ وظيفة تسجيل الخروج تعمل بشكل صحيح';
+                } else {
+                    result.className = 'test-result test-fail';
+                    result.textContent = '❌ وظيفة تسجيل الخروج لا تعمل بشكل صحيح';
+                }
+                
+            } catch (error) {
+                result.className = 'test-result test-fail';
+                result.textContent = `❌ خطأ في اختبار تسجيل الخروج: ${error.message}`;
+            }
+        }
+        
+        function testDesign() {
+            const result = document.getElementById('design-test-result');
+            
+            try {
+                // Test if profile menu has modern styling
+                const profileMenu = document.querySelector('.profile-menu');
+                if (!profileMenu) {
+                    result.className = 'test-result test-fail';
+                    result.textContent = '❌ قائمة الملف الشخصي غير موجودة';
+                    return;
+                }
+                
+                const computedStyle = window.getComputedStyle(profileMenu);
+                const hasBorderRadius = computedStyle.borderRadius !== '0px';
+                const hasTransition = computedStyle.transition !== 'all 0s ease 0s';
+                
+                if (hasBorderRadius && hasTransition) {
+                    result.className = 'test-result test-pass';
+                    result.textContent = '✅ تصميم الناف بار حديث وجميل';
+                } else {
+                    result.className = 'test-result test-fail';
+                    result.textContent = '❌ تصميم الناف بار يحتاج تحسين';
+                }
+                
+            } catch (error) {
+                result.className = 'test-result test-fail';
+                result.textContent = `❌ خطأ في اختبار التصميم: ${error.message}`;
+            }
+        }
+        
+        // Run tests when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(testDropdown, 500);
+            setTimeout(testLogout, 1000);
+            setTimeout(testDesign, 1500);
+        });
+    </script>
+</body>
+</html>

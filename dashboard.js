@@ -1242,52 +1242,39 @@ function updateLanguageButtons() {
     }
 }
 
+// Toggle user menu dropdown
+function toggleUserMenu() {
+    const dropdown = document.getElementById('profileDropdown');
+    if (dropdown) {
+        dropdown.classList.toggle('show');
+    }
+}
+
 // Setup logout menu functionality
 function setupLogoutMenu() {
-    const userMenu = document.querySelector('.user-menu');
-    if (!userMenu) return;
+    const profileMenu = document.querySelector('.profile-menu');
+    if (!profileMenu) return;
     
-    // Create dropdown menu
-    const dropdownMenu = document.createElement('div');
-    dropdownMenu.className = 'user-dropdown';
-    dropdownMenu.style.cssText = `
-        position: absolute;
-        top: 100%;
-        left: 0;
-        background: var(--bg-primary);
-        border: 1px solid var(--border-color);
-        border-radius: var(--border-radius-sm);
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        min-width: 200px;
-        z-index: 1000;
-        display: none;
-        margin-top: 0.5rem;
-    `;
+    // Update user info in dropdown
+    const dropdownUserInfo = document.querySelector('.dropdown-user-info h4');
+    const dropdownUserRole = document.querySelector('.dropdown-user-info p');
     
-    dropdownMenu.innerHTML = `
-        <div class="dropdown-header" style="padding: 1rem; border-bottom: 1px solid var(--border-color);">
-            <div style="font-weight: 600; color: var(--text-primary);">${currentUser.name}</div>
-            <div style="font-size: 0.875rem; color: var(--text-muted);">${currentUser.role === 'admin' ? getTranslatedText('systemAdmin') : getTranslatedText('regularUser')}</div>
-        </div>
-        <div class="dropdown-item" onclick="logout()" style="padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; color: var(--text-primary); transition: background 0.3s ease;">
-            <i class="fas fa-sign-out-alt"></i>
-            <span>${getTranslatedText('logout')}</span>
-        </div>
-    `;
+    if (dropdownUserInfo && currentUser) {
+        dropdownUserInfo.textContent = currentUser.name;
+    }
     
-    userMenu.style.position = 'relative';
-    userMenu.appendChild(dropdownMenu);
-    
-    // Toggle dropdown on click
-    userMenu.addEventListener('click', function(e) {
-        e.stopPropagation();
-        const isVisible = dropdownMenu.style.display === 'block';
-        dropdownMenu.style.display = isVisible ? 'none' : 'block';
-    });
+    if (dropdownUserRole && currentUser) {
+        dropdownUserRole.textContent = currentUser.role === 'admin' ? getTranslatedText('systemAdmin') : getTranslatedText('regularUser');
+    }
     
     // Close dropdown when clicking outside
-    document.addEventListener('click', function() {
-        dropdownMenu.style.display = 'none';
+    document.addEventListener('click', function(e) {
+        const dropdown = document.getElementById('profileDropdown');
+        const profileMenu = document.querySelector('.profile-menu');
+        
+        if (dropdown && !profileMenu.contains(e.target) && !dropdown.contains(e.target)) {
+            dropdown.classList.remove('show');
+        }
     });
 }
 

@@ -1,44 +1,31 @@
-# Scratchpad - Dynamic Title Implementation
+# Scratchpad - Navbar Design Modification
 
 ## Current Task
-تحديث عنوان الصفحة (title) و breadcrumb ليتغيرا تلقائياً حسب اللغة المختارة:
-- عندما تكون اللغة العربية، يكون العنوان والـ breadcrumb بالعربية
-- عندما تكون اللغة الإنجليزية، يكون العنوان والـ breadcrumb بالإنجليزية
-- تحديث translations.js لإضافة ترجمات العناوين
-- تحديث dashboard.js لتطبيق تغيير العنوان والـ breadcrumb عند تغيير اللغة
-- تغيير القسم الافتراضي من Dashboard إلى Analytics
-- تحسين ستايل صفحة Analytics وإصلاح الأخطاء
-- تطبيق ثيم النظام تلقائياً (System Theme)
+تعديل شكل الناف بار وإزالة كلمة "user":
+- تحسين تصميم الناف بار ليكون أكثر جاذبية
+- إزالة كلمة "user" من القائمة
+- تحسين تجربة المستخدم في الناف بار
+- الحفاظ على الوظائف الموجودة مع تحسين المظهر
 
 ## Plan
-- [x] مراجعة الكود الحالي لفهم البنية
-- [x] إضافة ترجمات العناوين في translations.js
-- [x] تحديث translations.js لتطبيق تغيير العنوان
-- [x] تحديث dashboard.js لتطبيق تغيير breadcrumb عند تغيير اللغة
-- [x] إضافة data-translate attribute للـ breadcrumb في HTML
-- [x] تغيير القسم الافتراضي من Dashboard إلى Analytics
-- [x] تحسين ستايل صفحة Analytics
-- [x] إصلاح أخطاء Charts
-- [x] إضافة إحصائيات سريعة للـ Analytics
-- [x] إضافة وظيفة تصفية البيانات حسب التاريخ
-- [x] إضافة اكتشاف ثيم النظام تلقائياً
-- [x] إضافة مراقبة تغييرات ثيم النظام
-- [x] إضافة إعدادات الثيم في صفحة الإعدادات
-- [x] اختبار التغييرات
+- [x] مراجعة الكود الحالي للناف بار
 - [x] إنشاء فرع جديد للمهمة
+- [x] تعديل HTML لإزالة كلمة "user"
+- [x] تحسين CSS لتصميم الناف بار
+- [x] إضافة القائمة المنسدلة مع زر تسجيل الخروج
+- [x] اختبار التغييرات
 - [x] كتابة اختبار وحدة
-- [x] عمل commit وإنشاء PR
+- [ ] عمل commit وإنشاء PR
 
 ## Implementation Steps
-1. ✅ Review current code structure
-2. ✅ Add title translations to translations.js
-3. ✅ Update translations.js to change document.title
-4. ✅ Update dashboard.js to change breadcrumb when language changes
-5. ✅ Add data-translate attribute to breadcrumb in HTML
-6. ✅ Test the implementation
-7. ✅ Create new branch
-8. ✅ Write unit test
-9. ✅ Commit and create PR
+1. ✅ Review current navbar structure
+2. ✅ Create new branch for navbar modification
+3. ✅ Modify HTML to remove "user" text
+4. ✅ Improve navbar CSS styling
+5. ✅ Add dropdown menu with logout functionality
+6. ✅ Test the changes
+7. ✅ Write unit test
+8. [ ] Commit and create PR
 
 ## Lessons
 - Always create a new branch before starting tasks

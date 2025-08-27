@@ -134,6 +134,7 @@ const translations = {
         
         // User Menu
         logout: "تسجيل الخروج",
+        profile: "الملف الشخصي",
         systemAdmin: "مدير النظام",
         regularUser: "مستخدم",
         
@@ -297,6 +298,7 @@ const translations = {
         
         // User Menu
         logout: "Logout",
+        profile: "Profile",
         systemAdmin: "System Admin",
         regularUser: "User",
         

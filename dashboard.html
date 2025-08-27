@@ -111,10 +111,36 @@
                             <span class="badge">3</span>
                         </button>
                         
-                        <div class="user-menu" onclick="toggleUserMenu()">
-                            <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
-                            <span class="user-name">أحمد محمد</span>
+                        <div class="profile-menu" onclick="toggleUserMenu()">
+                            <img src="https://via.placeholder.com/40" alt="Profile" class="profile-avatar">
                             <i class="fas fa-chevron-down"></i>
+                        </div>
+                        
+                        <!-- Profile Dropdown Menu -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="dropdown-header">
+                                <img src="https://via.placeholder.com/50" alt="Profile" class="dropdown-avatar">
+                                <div class="dropdown-user-info">
+                                    <h4>أحمد محمد</h4>
+                                    <p>مدير النظام</p>
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-menu">
+                                <a href="#profile" class="dropdown-item">
+                                    <i class="fas fa-user"></i>
+                                    <span data-translate="profile">الملف الشخصي</span>
+                                </a>
+                                <a href="#settings" class="dropdown-item">
+                                    <i class="fas fa-cog"></i>
+                                    <span data-translate="settings">الإعدادات</span>
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <button class="dropdown-item logout-btn" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span data-translate="logout">تسجيل الخروج</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
