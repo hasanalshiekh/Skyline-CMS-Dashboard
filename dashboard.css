@@ -697,8 +697,13 @@ body {
 }
 
 /* Ensure dropdown position is consistent across languages */
-[dir="ltr"] .profile-dropdown,
 [dir="rtl"] .profile-dropdown {
+    right: auto;
+    left: 0;
+    transform-origin: top left;
+}
+
+[dir="ltr"] .profile-dropdown {
     right: 0;
     left: auto;
     transform-origin: top right;
