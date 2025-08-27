@@ -113,6 +113,10 @@
                             <span class="badge">3</span>
                         </button>
                         
+                        <button class="chatbot-show-btn" onclick="showChatbot()" title="إظهار المساعد الذكي">
+                            <i class="fas fa-robot"></i>
+                        </button>
+                        
                         <!-- Notifications Dropdown -->
                         <div class="notifications-dropdown" id="notificationsDropdown">
                             <div class="dropdown-header">
@@ -582,9 +586,9 @@
             </div>
         </main>
 
-                 <!-- AI Chatbot -->
-         <div class="ai-chatbot" id="aiChatbot">
-             <div class="chatbot-header" onclick="toggleChatbot()">
+                 <!-- Floating AI Chatbot -->
+         <div class="floating-chatbot" id="floatingChatbot">
+             <div class="chatbot-drag-handle" id="chatbotDragHandle">
                  <div class="chatbot-avatar">
                      <i class="fas fa-robot"></i>
                  </div>
@@ -592,12 +596,17 @@
                      <h4 data-translate="smartAssistant">المساعد الذكي</h4>
                      <p data-translate="connectedNow">متصل الآن</p>
                  </div>
-                 <button class="chatbot-toggle">
-                     <i class="fas fa-chevron-up" id="chatbotToggleIcon"></i>
-                 </button>
+                 <div class="chatbot-controls">
+                     <button class="chatbot-toggle" onclick="toggleChatbot()">
+                         <i class="fas fa-chevron-down" id="chatbotToggleIcon"></i>
+                     </button>
+                     <button class="chatbot-close" onclick="closeChatbot()">
+                         <i class="fas fa-times"></i>
+                     </button>
+                 </div>
              </div>
              
-             <div class="chatbot-body" id="chatbotBody">
+             <div class="chatbot-body" id="chatbotBody" style="display: none;">
                  <div class="chat-messages" id="chatMessages">
                      <div class="message bot">
                          <div class="message-content">

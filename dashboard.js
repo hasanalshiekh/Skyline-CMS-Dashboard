@@ -798,7 +798,94 @@ function selectDate(day) {
 
 // AI Chatbot Functions
 function initializeChatbot() {
-    // Initial chatbot setup
+    const chatbot = document.getElementById('floatingChatbot');
+    const dragHandle = document.getElementById('chatbotDragHandle');
+    
+    if (!chatbot || !dragHandle) return;
+    
+    let isDragging = false;
+    let currentX;
+    let currentY;
+    let initialX;
+    let initialY;
+    let xOffset = 0;
+    let yOffset = 0;
+    
+    // Load saved position
+    const savedPosition = localStorage.getItem('chatbotPosition');
+    if (savedPosition) {
+        const position = JSON.parse(savedPosition);
+        xOffset = position.x;
+        yOffset = position.y;
+        setTranslate(xOffset, yOffset, chatbot);
+    }
+    
+    // Check if chatbot was closed
+    const isClosed = localStorage.getItem('chatbotClosed');
+    if (isClosed === 'true') {
+        chatbot.style.display = 'none';
+    }
+    
+    function dragStart(e) {
+        if (e.type === "touchstart") {
+            initialX = e.touches[0].clientX - xOffset;
+            initialY = e.touches[0].clientY - yOffset;
+        } else {
+            initialX = e.clientX - xOffset;
+            initialY = e.clientY - yOffset;
+        }
+        
+        if (e.target === dragHandle || dragHandle.contains(e.target)) {
+            isDragging = true;
+            chatbot.classList.add('dragging');
+        }
+    }
+    
+    function dragEnd(e) {
+        initialX = currentX;
+        initialY = currentY;
+        isDragging = false;
+        chatbot.classList.remove('dragging');
+        
+        // Save position
+        localStorage.setItem('chatbotPosition', JSON.stringify({
+            x: xOffset,
+            y: yOffset
+        }));
+    }
+    
+    function drag(e) {
+        if (isDragging) {
+            e.preventDefault();
+            
+            if (e.type === "touchmove") {
+                currentX = e.touches[0].clientX - initialX;
+                currentY = e.touches[0].clientY - initialY;
+            } else {
+                currentX = e.clientX - initialX;
+                currentY = e.clientY - initialY;
+            }
+            
+            xOffset = currentX;
+            yOffset = currentY;
+            
+            setTranslate(currentX, currentY, chatbot);
+        }
+    }
+    
+    function setTranslate(xPos, yPos, el) {
+        el.style.transform = `translate3d(${xPos}px, ${yPos}px, 0)`;
+    }
+    
+    // Mouse events
+    dragHandle.addEventListener("mousedown", dragStart);
+    document.addEventListener("mousemove", drag);
+    document.addEventListener("mouseup", dragEnd);
+    
+    // Touch events
+    dragHandle.addEventListener("touchstart", dragStart, false);
+    document.addEventListener("touchmove", drag, false);
+    document.addEventListener("touchend", dragEnd, false);
 }
 
 function toggleChatbot() {
@@ -811,6 +898,24 @@ function toggleChatbot() {
     } else {
         chatbotBody.style.display = 'none';
         toggleIcon.className = 'fas fa-chevron-down';
+    }
+}
+
+function closeChatbot() {
+    const chatbot = document.getElementById('floatingChatbot');
+    if (chatbot) {
+        chatbot.style.display = 'none';
+        // Save closed state
+        localStorage.setItem('chatbotClosed', 'true');
+    }
+}
+
+function showChatbot() {
+    const chatbot = document.getElementById('floatingChatbot');
+    if (chatbot) {
+        chatbot.style.display = 'block';
+        // Remove closed state
+        localStorage.removeItem('chatbotClosed');
     }
 }
 
