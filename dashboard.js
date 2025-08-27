@@ -177,6 +177,9 @@ function initializeDashboard() {
     // Initialize demo button
     initializeDemoButton();
     
+    // Load demo mode state
+    loadDemoModeState();
+    
     // Show default section (dashboard)
     showSection('dashboard');
     
@@ -300,30 +303,109 @@ function toggleDemoMode() {
     const demoModeCheckbox = document.getElementById('demoMode');
     const demoToggleSwitch = document.getElementById('demoToggleSwitch');
     
-    if (demoModeCheckbox && demoToggleSwitch) {
-        // Sync both toggles
-        demoModeCheckbox.checked = demoToggleSwitch.checked;
-        demoToggleSwitch.checked = demoModeCheckbox.checked;
+    // Determine which toggle was clicked
+    let isChecked = false;
+    if (demoModeCheckbox && demoModeCheckbox.checked !== undefined) {
+        isChecked = demoModeCheckbox.checked;
+    } else if (demoToggleSwitch && demoToggleSwitch.checked !== undefined) {
+        isChecked = demoToggleSwitch.checked;
+    }
+    
+    // Sync both toggles
+    if (demoModeCheckbox) {
+        demoModeCheckbox.checked = isChecked;
+    }
+    if (demoToggleSwitch) {
+        demoToggleSwitch.checked = isChecked;
+    }
+    
+    // Update demo mode state
+    demoMode = isChecked;
+    
+    // Update data based on mode
+    updateDemoData();
+    
+    // Show notification
+    if (demoMode) {
+        showNotification('تم تفعيل الوضع التجريبي - البيانات التجريبية مفعلة', 'success');
+        document.body.classList.add('demo-mode-active');
+    } else {
+        showNotification('تم إلغاء الوضع التجريبي - البيانات الحقيقية مفعلة', 'info');
+        document.body.classList.remove('demo-mode-active');
+    }
+    
+    // Save state to localStorage
+    localStorage.setItem('demoMode', demoMode ? 'true' : 'false');
+}
+
+// Load demo mode state from localStorage
+function loadDemoModeState() {
+    const savedDemoMode = localStorage.getItem('demoMode');
+    if (savedDemoMode !== null) {
+        demoMode = savedDemoMode === 'true';
         
-        demoMode = demoModeCheckbox.checked;
+        // Update toggles
+        const demoModeCheckbox = document.getElementById('demoMode');
+        const demoToggleSwitch = document.getElementById('demoToggleSwitch');
+        
+        if (demoModeCheckbox) {
+            demoModeCheckbox.checked = demoMode;
+        }
+        if (demoToggleSwitch) {
+            demoToggleSwitch.checked = demoMode;
+        }
+        
+        // Update data
         updateDemoData();
-        showNotification(demoMode ? 'تم تفعيل الوضع التجريبي' : 'تم إلغاء الوضع التجريبي', 'info');
     }
 }
 
 function updateDemoData() {
     if (demoMode) {
-        // Demo data
-        document.getElementById('users-count').textContent = '5,234';
-        document.getElementById('revenue-count').textContent = '$67,890';
-        document.getElementById('views-count').textContent = '156,789';
-        document.getElementById('growth-count').textContent = '34.2%';
+        // Demo data - بيانات تجريبية
+        const demoData = {
+            users: '5,234',
+            revenue: '$67,890',
+            views: '156,789',
+            growth: '34.2%'
+        };
+        
+        // Update stats
+        const usersElement = document.getElementById('users-count');
+        const revenueElement = document.getElementById('revenue-count');
+        const viewsElement = document.getElementById('views-count');
+        const growthElement = document.getElementById('growth-count');
+        
+        if (usersElement) usersElement.textContent = demoData.users;
+        if (revenueElement) revenueElement.textContent = demoData.revenue;
+        if (viewsElement) viewsElement.textContent = demoData.views;
+        if (growthElement) growthElement.textContent = demoData.growth;
+        
+        // Update demo mode indicator
+        document.body.classList.add('demo-mode-active');
+        
     } else {
-        // Real data
-        document.getElementById('users-count').textContent = '2,847';
-        document.getElementById('revenue-count').textContent = '$45,231';
-        document.getElementById('views-count').textContent = '89,234';
-        document.getElementById('growth-count').textContent = '23.5%';
+        // Real data - البيانات الحقيقية
+        const realData = {
+            users: '2,847',
+            revenue: '$45,231',
+            views: '89,234',
+            growth: '23.5%'
+        };
+        
+        // Update stats
+        const usersElement = document.getElementById('users-count');
+        const revenueElement = document.getElementById('revenue-count');
+        const viewsElement = document.getElementById('views-count');
+        const growthElement = document.getElementById('growth-count');
+        
+        if (usersElement) usersElement.textContent = realData.users;
+        if (revenueElement) revenueElement.textContent = realData.revenue;
+        if (viewsElement) viewsElement.textContent = realData.views;
+        if (growthElement) growthElement.textContent = realData.growth;
+        
+        // Remove demo mode indicator
+        document.body.classList.remove('demo-mode-active');
     }
     
     // Update charts
