@@ -10,16 +10,26 @@
 </head>
 <body>
     <div class="login-container">
+        <!-- Animated Background -->
         <div class="login-background">
             <div class="background-pattern"></div>
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+                <div class="shape shape-5"></div>
+            </div>
         </div>
         
-        <!-- Language Switcher -->
+        <!-- Modern Language Switcher -->
         <div class="language-switcher">
             <button class="lang-btn" onclick="changeLanguage('ar')" data-lang="ar">
+                <i class="fas fa-globe"></i>
                 <span>العربية</span>
             </button>
             <button class="lang-btn" onclick="changeLanguage('en')" data-lang="en">
+                <i class="fas fa-globe"></i>
                 <span>English</span>
             </button>
         </div>
@@ -27,11 +37,15 @@
         <div class="login-card">
             <div class="login-header">
                 <div class="logo">
-                    <i class="fas fa-chart-line"></i>
-                    <span>SkylineWeb</span>
+                    <div class="logo-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span class="logo-text">SkylineWeb</span>
                 </div>
-                <h1 data-translate="loginTitle">تسجيل الدخول</h1>
-                <p data-translate="loginSubtitle">مرحباً بك في لوحة تحكم SkylineWeb</p>
+                <div class="welcome-text">
+                    <h1 data-translate="loginTitle">تسجيل الدخول</h1>
+                    <p data-translate="loginSubtitle">مرحباً بك في لوحة تحكم SkylineWeb</p>
+                </div>
             </div>
             
             <form class="login-form" id="loginForm">
@@ -70,12 +84,29 @@
             
             <div class="login-footer">
                 <div class="demo-credentials">
-                    <h4 data-translate="demoCredentials">بيانات تجريبية:</h4>
-                    <div class="credential-item">
-                        <strong data-translate="adminCredentials">مدير:</strong> admin / admin123
+                    <div class="demo-header">
+                        <i class="fas fa-info-circle"></i>
+                        <h4 data-translate="demoCredentials">بيانات تجريبية</h4>
                     </div>
-                    <div class="credential-item">
-                        <strong data-translate="userCredentials">مستخدم:</strong> user / user123
+                    <div class="credentials-grid">
+                        <div class="credential-item admin">
+                            <div class="credential-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="credential-info">
+                                <strong data-translate="adminCredentials">مدير النظام</strong>
+                                <span>admin / admin123</span>
+                            </div>
+                        </div>
+                        <div class="credential-item user">
+                            <div class="credential-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="credential-info">
+                                <strong data-translate="userCredentials">مستخدم عادي</strong>
+                                <span>user / user123</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 
