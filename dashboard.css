@@ -429,6 +429,195 @@ body {
     transform: scale(1.1);
 }
 
+/* Notifications Dropdown */
+.notifications-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    min-width: 380px;
+    max-width: 450px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-15px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(20px);
+    margin-top: 0.5rem;
+    transform-origin: top right;
+}
+
+.notifications-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.notifications-dropdown .dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(2, 132, 199, 0.05));
+}
+
+.notifications-dropdown .dropdown-header > div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.notifications-dropdown .dropdown-header i {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+}
+
+.mark-all-read {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.mark-all-read:hover {
+    background: rgba(14, 165, 233, 0.1);
+    transform: translateY(-1px);
+}
+
+.notifications-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 0.5rem 0;
+}
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.notification-item:hover {
+    background: var(--bg-secondary);
+}
+
+.notification-item.unread {
+    background: rgba(14, 165, 233, 0.05);
+    border-right: 3px solid var(--primary-color);
+}
+
+.notification-item.unread:hover {
+    background: rgba(14, 165, 233, 0.1);
+}
+
+.notification-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+}
+
+.notification-message {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+    line-height: 1.4;
+}
+
+.notification-time {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+.mark-read-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.notification-item:hover .mark-read-btn {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.mark-read-btn:hover {
+    background: var(--bg-tertiary);
+    color: var(--primary-color);
+}
+
+.notifications-footer {
+    padding: 1rem 1.5rem;
+    text-align: center;
+}
+
+.view-all-notifications {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+.view-all-notifications:hover {
+    background: rgba(14, 165, 233, 0.1);
+    transform: translateY(-1px);
+}
+
+.view-all-notifications i {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.view-all-notifications:hover i {
+    transform: translateX(-3px);
+}
+
 .badge {
     position: absolute;
     top: -2px;
@@ -702,6 +891,22 @@ body {
     right: auto;
     left: 0;
     transform-origin: top left;
+}
+
+[dir="rtl"] .notifications-dropdown,
+[dir="ltr"] .notifications-dropdown {
+    right: auto;
+    left: 0;
+    transform-origin: top left;
+}
+
+[dir="ltr"] .notification-item.unread {
+    border-right: none;
+    border-left: 3px solid var(--primary-color);
+}
+
+[dir="ltr"] .view-all-notifications:hover i {
+    transform: translateX(3px);
 }
 
 /* Content Area */

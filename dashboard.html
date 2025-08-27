@@ -113,6 +113,69 @@
                             <span class="badge">3</span>
                         </button>
                         
+                        <!-- Notifications Dropdown -->
+                        <div class="notifications-dropdown" id="notificationsDropdown">
+                            <div class="dropdown-header">
+                                <i class="fas fa-bell"></i>
+                                <span data-translate="notifications">الإشعارات</span>
+                                <button class="mark-all-read" onclick="markAllAsRead()">
+                                    <i class="fas fa-check-double"></i>
+                                    <span data-translate="markAllRead">تحديد الكل كمقروء</span>
+                                </button>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <div class="notifications-list">
+                                <div class="notification-item unread">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <div class="notification-title">مستخدم جديد انضم</div>
+                                        <div class="notification-message">أحمد محمد انضم إلى النظام</div>
+                                        <div class="notification-time">منذ 5 دقائق</div>
+                                    </div>
+                                    <button class="mark-read-btn" onclick="markAsRead(this)">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="notification-item unread">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <div class="notification-title">تقرير جديد متاح</div>
+                                        <div class="notification-message">تقرير المبيعات الشهري جاهز</div>
+                                        <div class="notification-time">منذ 15 دقيقة</div>
+                                    </div>
+                                    <button class="mark-read-btn" onclick="markAsRead(this)">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="notification-item unread">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <div class="notification-title">تحذير النظام</div>
+                                        <div class="notification-message">مساحة التخزين منخفضة</div>
+                                        <div class="notification-time">منذ ساعة</div>
+                                    </div>
+                                    <button class="mark-read-btn" onclick="markAsRead(this)">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <div class="notifications-footer">
+                                <a href="#notifications" class="view-all-notifications">
+                                    <span data-translate="viewAllNotifications">عرض جميع الإشعارات</span>
+                                    <i class="fas fa-arrow-left"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
                         <div class="profile-menu" onclick="toggleUserMenu()">
                             <img src="https://via.placeholder.com/40" alt="Profile" class="profile-avatar">
                             <span class="profile-name" data-translate="profile">الملف الشخصي</span>

@@ -138,6 +138,11 @@ const translations = {
         systemAdmin: "مدير النظام",
         regularUser: "مستخدم",
         
+        // Notifications
+        notifications: "الإشعارات",
+        markAllRead: "تحديد الكل كمقروء",
+        viewAllNotifications: "عرض جميع الإشعارات",
+        
         // Permission Messages
         noPermission: "ليس لديك صلاحية للوصول إلى هذا القسم",
         
@@ -300,6 +305,11 @@ const translations = {
         logout: "Logout",
         profile: "Profile",
         systemAdmin: "System Admin",
+        
+        // Notifications
+        notifications: "Notifications",
+        markAllRead: "Mark all as read",
+        viewAllNotifications: "View all notifications",
         regularUser: "User",
         
         // Permission Messages

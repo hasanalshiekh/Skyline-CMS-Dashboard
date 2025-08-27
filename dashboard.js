@@ -1245,17 +1245,71 @@ function updateLanguageButtons() {
 // Toggle user menu dropdown
 function toggleUserMenu() {
     const dropdown = document.getElementById('profileDropdown');
+    const notificationsDropdown = document.getElementById('notificationsDropdown');
     
     if (dropdown) {
         dropdown.classList.toggle('show');
+    }
+    
+    // Close notifications dropdown if open
+    if (notificationsDropdown && notificationsDropdown.classList.contains('show')) {
+        notificationsDropdown.classList.remove('show');
+    }
+}
+
+// Toggle notifications dropdown
+function toggleNotifications() {
+    const dropdown = document.getElementById('notificationsDropdown');
+    const profileDropdown = document.getElementById('profileDropdown');
+    
+    if (dropdown) {
+        dropdown.classList.toggle('show');
+    }
+    
+    // Close profile dropdown if open
+    if (profileDropdown && profileDropdown.classList.contains('show')) {
+        profileDropdown.classList.remove('show');
+    }
+}
+
+// Mark notification as read
+function markAsRead(button) {
+    const notificationItem = button.closest('.notification-item');
+    if (notificationItem) {
+        notificationItem.classList.remove('unread');
+        updateNotificationCount();
+    }
+}
+
+// Mark all notifications as read
+function markAllAsRead() {
+    const unreadNotifications = document.querySelectorAll('.notification-item.unread');
+    unreadNotifications.forEach(item => {
+        item.classList.remove('unread');
+    });
+    updateNotificationCount();
+}
+
+// Update notification count
+function updateNotificationCount() {
+    const unreadCount = document.querySelectorAll('.notification-item.unread').length;
+    const badge = document.querySelector('.notification-btn .badge');
+    if (badge) {
+        if (unreadCount > 0) {
+            badge.textContent = unreadCount;
+            badge.style.display = 'block';
+        } else {
+            badge.style.display = 'none';
+        }
     }
 }
 
 // Setup logout menu functionality
 function setupLogoutMenu() {
     const profileMenu = document.querySelector('.profile-menu');
+    const notificationBtn = document.querySelector('.notification-btn');
     
-    if (!profileMenu) return;
+    if (!profileMenu || !notificationBtn) return;
     
     // Update user info in dropdown
     const dropdownUserInfo = document.querySelector('.dropdown-user-info h4');
@@ -1269,12 +1323,19 @@ function setupLogoutMenu() {
         dropdownUserRole.textContent = currentUser.role === 'admin' ? getTranslatedText('systemAdmin') : getTranslatedText('regularUser');
     }
     
-    // Close dropdown when clicking outside
+    // Close dropdowns when clicking outside
     document.addEventListener('click', function(e) {
         const profileDropdown = document.getElementById('profileDropdown');
+        const notificationsDropdown = document.getElementById('notificationsDropdown');
         
+        // Close profile dropdown
         if (profileDropdown && !profileMenu.contains(e.target) && !profileDropdown.contains(e.target)) {
             profileDropdown.classList.remove('show');
+        }
+        
+        // Close notifications dropdown
+        if (notificationsDropdown && !notificationBtn.contains(e.target) && !notificationsDropdown.contains(e.target)) {
+            notificationsDropdown.classList.remove('show');
         }
     });
 }
