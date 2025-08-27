@@ -697,16 +697,11 @@ body {
 }
 
 /* Ensure dropdown position is consistent across languages */
-[dir="rtl"] .profile-dropdown {
+[dir="rtl"] .profile-dropdown,
+[dir="ltr"] .profile-dropdown {
     right: auto;
     left: 0;
     transform-origin: top left;
-}
-
-[dir="ltr"] .profile-dropdown {
-    right: 0;
-    left: auto;
-    transform-origin: top right;
 }
 
 /* Content Area */
