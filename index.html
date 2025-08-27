@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الرئيسية - SkylineWeb CMS</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>SkylineWeb</span>
+                </div>
+                
+                <nav class="breadcrumb">
+                    <span class="breadcrumb-item active" data-translate="home">الرئيسية</span>
+                </nav>
+            </div>
+            
+            <div class="header-right">
+                <div class="header-actions">
+                    <!-- Language Switcher -->
+                    <div class="language-switcher">
+                        <button class="lang-btn" onclick="changeLanguage('ar')" data-lang="ar">
+                            <i class="fas fa-globe"></i>
+                            <span>العربية</span>
+                        </button>
+                        <button class="lang-btn" onclick="changeLanguage('en')" data-lang="en">
+                            <i class="fas fa-globe"></i>
+                            <span>English</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Search Box -->
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="البحث..." data-placeholder="search">
+                    </div>
+                    
+                    <!-- Notifications -->
+                    <button class="notification-btn" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge" id="notificationBadge">3</span>
+                    </button>
+                    
+                    <!-- Profile Menu -->
+                    <div class="profile-menu" onclick="toggleUserMenu()">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="profile-name" id="userName">المستخدم</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    
+                    <!-- Show Buttons -->
+                    <button class="chatbot-show-btn" onclick="showChatbot()" title="إظهار المساعد الذكي">
+                        <i class="fas fa-robot"></i>
+                    </button>
+                    
+                    <button class="demo-show-btn" onclick="showDemoButton()" title="إظهار كبسة Demo">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    
+                    <!-- Notifications Dropdown -->
+                    <div class="notifications-dropdown" id="notificationsDropdown">
+                        <div class="dropdown-header">
+                            <h3 data-translate="notifications">الإشعارات</h3>
+                            <button class="mark-all-read" onclick="markAllAsRead()" data-translate="markAllRead">تحديد الكل كمقروء</button>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>مستخدم جديد</h4>
+                                    <p>تم إضافة مستخدم جديد إلى النظام</p>
+                                    <span class="notification-time">منذ 5 دقائق</span>
+                                </div>
+                                <button class="mark-read" onclick="markAsRead(this)">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>تقرير جديد</h4>
+                                    <p>تم إنشاء تقرير المبيعات الشهري</p>
+                                    <span class="notification-time">منذ 15 دقيقة</span>
+                                </div>
+                                <button class="mark-read" onclick="markAsRead(this)">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <h4>تنبيه النظام</h4>
+                                    <p>انخفاض في أداء الخادم</p>
+                                    <span class="notification-time">منذ ساعة</span>
+                                </div>
+                                <button class="mark-read" onclick="markAsRead(this)">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="dropdown-footer">
+                            <a href="#" data-translate="viewAllNotifications">عرض جميع الإشعارات</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Dropdown -->
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="dropdown-header">
+                            <div class="dropdown-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="dropdown-user-info">
+                                <h4 id="dropdownUserName">المستخدم</h4>
+                                <p id="dropdownUserRole">مستخدم</p>
+                            </div>
+                        </div>
+                        <div class="dropdown-item" onclick="navigateToProfile()">
+                            <i class="fas fa-user-circle"></i>
+                            <span data-translate="profile">الملف الشخصي</span>
+                        </div>
+                        <div class="dropdown-item" onclick="navigateToSettings()">
+                            <i class="fas fa-cog"></i>
+                            <span data-translate="settings">الإعدادات</span>
+                        </div>
+                        <div class="dropdown-item logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span data-translate="logout">تسجيل الخروج</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h1 class="welcome-title" data-translate="welcomeTitle">مرحباً بك في SkylineWeb</h1>
+                    <p class="welcome-subtitle" data-translate="welcomeSubtitle">نظام إدارة المحتوى المتقدم</p>
+                    <div class="welcome-actions">
+                        <button class="btn btn-primary" onclick="navigateToDashboard()">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span data-translate="goToDashboard">الذهاب إلى لوحة التحكم</span>
+                        </button>
+                        <button class="btn btn-secondary" onclick="navigateToAnalytics()">
+                            <i class="fas fa-chart-bar"></i>
+                            <span data-translate="viewAnalytics">عرض التحليلات</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="welcome-image">
+                    <i class="fas fa-rocket"></i>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="users-count">2,847</h3>
+                        <p data-translate="totalUsers">إجمالي المستخدمين</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="revenue-count">$45,231</h3>
+                        <p data-translate="totalRevenue">إجمالي الإيرادات</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="views-count">89,234</h3>
+                        <p data-translate="totalViews">إجمالي المشاهدات</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="growth-count">23.5%</h3>
+                        <p data-translate="growthRate">معدل النمو</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Mode Toggle -->
+            <div class="demo-mode-section">
+                <div class="demo-mode-card">
+                    <div class="demo-mode-header">
+                        <h3 data-translate="demoMode">وضع العرض التجريبي</h3>
+                        <p data-translate="demoModeDescription">تفعيل البيانات التجريبية لعرض الإمكانيات</p>
+                    </div>
+                    <div class="demo-mode-toggle">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="demoMode" onchange="toggleDemoMode()">
+                            <span class="toggle-slider"></span>
+                        </label>
+                        <span class="toggle-label" data-translate="enableDemoMode">تفعيل الوضع التجريبي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Chatbot -->
+    <div class="floating-chatbot" id="floatingChatbot">
+        <div class="chatbot-drag-handle" id="chatbotDragHandle">
+            <div class="chatbot-header">
+                <i class="fas fa-robot"></i>
+                <span>المساعد الذكي</span>
+            </div>
+            <div class="chatbot-controls">
+                <button class="chatbot-toggle" onclick="toggleChatbot()">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button class="chatbot-close" onclick="closeChatbot()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>مرحباً! كيف يمكنني مساعدتك اليوم؟</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="اكتب رسالتك هنا..." onkeypress="handleChatInput(event)">
+                <button onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Demo Button -->
+    <div class="floating-demo-btn" id="floatingDemoBtn">
+        <div class="demo-drag-handle" id="demoDragHandle">
+            <div class="demo-icon">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <div class="demo-info">
+                <h4>Demo Mode</h4>
+                <p>وضع العرض التجريبي</p>
+            </div>
+            <div class="demo-controls">
+                <label class="demo-toggle-switch">
+                    <input type="checkbox" id="demoToggleSwitch" onchange="toggleDemoMode()">
+                    <span class="toggle-slider"></span>
+                </label>
+                <button class="demo-close" onclick="closeDemoButton()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
