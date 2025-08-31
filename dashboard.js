@@ -166,7 +166,7 @@ function initializeDashboard() {
     
     // Load initial data
     loadUsersData();
-    loadPagesData();
+    initializePages();
     loadPaymentsData();
     loadActivityData();
     generateCalendar();
@@ -234,6 +234,88 @@ function setTheme(theme) {
     
     // Update chart colors for theme
     updateChartColors();
+    
+    // Force update chart elements after theme change
+    setTimeout(() => {
+        updateChartColors();
+    }, 200);
+    
+
+}
+
+// Update chart colors based on current theme
+function updateChartColors() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const textColor = currentTheme === 'dark' ? '#ffffff' : '#1e293b';
+    
+    // Update existing charts if they exist
+    if (window.visitsChart) {
+        window.visitsChart.options.plugins.legend.labels.color = textColor;
+        window.visitsChart.options.scales.x.ticks.color = textColor;
+        window.visitsChart.options.scales.y.ticks.color = textColor;
+        window.visitsChart.update();
+    }
+    
+    if (window.sourcesChart) {
+        window.sourcesChart.options.plugins.legend.labels.color = textColor;
+        window.sourcesChart.update();
+    }
+    
+    if (window.revenueChart) {
+        window.revenueChart.options.plugins.legend.labels.color = textColor;
+        window.revenueChart.options.scales.x.ticks.color = textColor;
+        window.revenueChart.options.scales.y.ticks.color = textColor;
+        window.revenueChart.update();
+    }
+    
+    if (window.usersChart) {
+        window.usersChart.options.plugins.legend.labels.color = textColor;
+        window.usersChart.options.scales.x.ticks.color = textColor;
+        window.usersChart.options.scales.y.ticks.color = textColor;
+        window.usersChart.update();
+    }
+    
+    // Update charts object if it exists
+    if (window.charts) {
+        Object.values(window.charts).forEach(chart => {
+            if (chart && chart.options) {
+                if (chart.options.plugins && chart.options.plugins.legend) {
+                    chart.options.plugins.legend.labels.color = textColor;
+                }
+                if (chart.options.scales) {
+                    if (chart.options.scales.x && chart.options.scales.x.ticks) {
+                        chart.options.scales.x.ticks.color = textColor;
+                    }
+                    if (chart.options.scales.y && chart.options.scales.y.ticks) {
+                        chart.options.scales.y.ticks.color = textColor;
+                    }
+                }
+                chart.update();
+            }
+        });
+    }
+    
+    // Force update chart elements with CSS
+    setTimeout(() => {
+        const chartElements = document.querySelectorAll('canvas, .chartjs-render-monitor, .chartjs-chart');
+        const analyticsElements = document.querySelectorAll('.analytics-grid, .analytics-grid *, .analytics-card, .analytics-card *');
+        
+        chartElements.forEach(element => {
+            if (currentTheme === 'light') {
+                element.style.color = '#1e293b';
+            } else {
+                element.style.color = '#ffffff';
+            }
+        });
+        
+        analyticsElements.forEach(element => {
+            if (currentTheme === 'light') {
+                element.style.color = '#1e293b';
+            } else {
+                element.style.color = '#ffffff';
+            }
+        });
+    }, 100);
 }
 
 // Reset theme to system preference
@@ -280,6 +362,13 @@ function showSection(sectionName) {
     // Update breadcrumb
     updateBreadcrumb(sectionName);
     
+    // Initialize analytics charts if showing analytics section
+    if (sectionName === 'analytics') {
+        setTimeout(() => {
+            initializeAnalyticsCharts();
+        }, 100);
+    }
+    
     currentSection = sectionName;
 }
 
@@ -311,6 +400,9 @@ function toggleDemoMode() {
         isChecked = demoToggleSwitch.checked;
     }
     
+    // Update demo mode state
+    demoMode = isChecked;
+    
     // Sync both toggles
     if (demoModeCheckbox) {
         demoModeCheckbox.checked = isChecked;
@@ -318,9 +410,6 @@ function toggleDemoMode() {
     if (demoToggleSwitch) {
         demoToggleSwitch.checked = isChecked;
     }
-    
-    // Update demo mode state
-    demoMode = isChecked;
     
     // Update data based on mode
     updateDemoData();
@@ -336,6 +425,16 @@ function toggleDemoMode() {
     
     // Save state to localStorage
     localStorage.setItem('demoMode', demoMode ? 'true' : 'false');
+    
+    // Add visual feedback
+    const demoBtn = document.getElementById('floatingDemoBtn');
+    if (demoBtn) {
+        if (demoMode) {
+            demoBtn.classList.add('demo-active');
+        } else {
+            demoBtn.classList.remove('demo-active');
+        }
+    }
 }
 
 // Load demo mode state from localStorage
@@ -433,9 +532,33 @@ function initializeCharts() {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                },
                 plugins: {
                     legend: {
                         display: false
+                    },
+                    tooltip: {
+                        enabled: true,
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: 'white',
+                        bodyColor: 'white',
+                        borderColor: '#0ea5e9',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        displayColors: true,
+                        callbacks: {
+                            title: function(context) {
+                                return context[0].label;
+                            },
+                            label: function(context) {
+                                return 'الإيرادات: $' + context.parsed.y.toLocaleString();
+                            }
+                        }
                     }
                 },
                 scales: {
@@ -443,12 +566,30 @@ function initializeCharts() {
                         beginAtZero: true,
                         grid: {
                             color: 'rgba(0, 0, 0, 0.1)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value.toLocaleString();
+                            }
                         }
                     },
                     x: {
                         grid: {
                             display: false
                         }
+                    }
+                },
+                elements: {
+                    point: {
+                        hoverRadius: 8,
+                        radius: 4,
+                        backgroundColor: '#0ea5e9',
+                        borderColor: 'white',
+                        borderWidth: 2
+                    },
+                    line: {
+                        borderWidth: 3,
+                        tension: 0.4
                     }
                 }
             }
@@ -471,9 +612,39 @@ function initializeCharts() {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                },
                 plugins: {
                     legend: {
-                        position: 'bottom'
+                        position: 'bottom',
+                        labels: {
+                            usePointStyle: true,
+                            padding: 20,
+                            font: {
+                                size: 12
+                            }
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: 'white',
+                        bodyColor: 'white',
+                        borderColor: '#0ea5e9',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        displayColors: true,
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.parsed;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = ((value / total) * 100).toFixed(1);
+                                return `${label}: ${value} (${percentage}%)`;
+                            }
+                        }
                     }
                 }
             }
@@ -482,9 +653,15 @@ function initializeCharts() {
     
     // Analytics Charts
     initializeAnalyticsCharts();
+    
+    // Update chart colors based on current theme
+    updateChartColors();
 }
 
 function initializeAnalyticsCharts() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const textColor = currentTheme === 'dark' ? '#ffffff' : '#1e293b';
+    
     // Visits Chart
     const visitsCtx = document.getElementById('visitsChart');
     if (visitsCtx) {
@@ -505,16 +682,33 @@ function initializeAnalyticsCharts() {
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
                     plugins: {
                         legend: {
                             display: false
                         },
                         tooltip: {
+                            enabled: true,
+                            mode: 'index',
+                            intersect: false,
                             backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                            titleColor: '#fff',
-                            bodyColor: '#fff',
+                            titleColor: 'white',
+                            bodyColor: 'white',
                             borderColor: '#0ea5e9',
-                            borderWidth: 1
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            displayColors: true,
+                            callbacks: {
+                                title: function(context) {
+                                    return context[0].label;
+                                },
+                                label: function(context) {
+                                    return 'الزيارات: ' + context.parsed.y.toLocaleString();
+                                }
+                            }
                         }
                     },
                     scales: {
@@ -525,7 +719,7 @@ function initializeAnalyticsCharts() {
                                 drawBorder: false
                             },
                             ticks: {
-                                color: 'var(--text-secondary)',
+                                color: textColor,
                                 font: {
                                     size: 12
                                 }
@@ -536,7 +730,7 @@ function initializeAnalyticsCharts() {
                                 display: false
                             },
                             ticks: {
-                                color: 'var(--text-secondary)',
+                                color: textColor,
                                 font: {
                                     size: 12
                                 }
@@ -574,11 +768,15 @@ function initializeAnalyticsCharts() {
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
                     plugins: {
                         legend: {
                             position: 'bottom',
                             labels: {
-                                color: 'var(--text-secondary)',
+                                color: textColor,
                                 font: {
                                     size: 12
                                 },
@@ -587,11 +785,25 @@ function initializeAnalyticsCharts() {
                             }
                         },
                         tooltip: {
+                            enabled: true,
+                            mode: 'index',
+                            intersect: false,
                             backgroundColor: 'rgba(0, 0, 0, 0.8)',
-                            titleColor: '#fff',
-                            bodyColor: '#fff',
+                            titleColor: 'white',
+                            bodyColor: 'white',
                             borderColor: '#0ea5e9',
-                            borderWidth: 1
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            displayColors: true,
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
                         }
                     }
                 }
@@ -699,11 +911,13 @@ function setupAnalyticsDatePicker() {
 
 // Data Loading Functions
 function loadUsersData() {
+    const currentLang = window.translations ? window.translations.currentLanguage() : 'ar';
+    
     const usersData = [
-        { name: 'أحمد محمد', email: 'ahmed@example.com', role: getTranslatedText('manager'), status: getTranslatedText('active'), date: '2024-01-15' },
-        { name: 'فاطمة علي', email: 'fatima@example.com', role: getTranslatedText('editor'), status: getTranslatedText('active'), date: '2024-02-20' },
-        { name: 'محمد حسن', email: 'mohamed@example.com', role: getTranslatedText('user'), status: getTranslatedText('inactive'), date: '2024-03-10' },
-        { name: 'سارة أحمد', email: 'sara@example.com', role: getTranslatedText('editor'), status: getTranslatedText('active'), date: '2024-04-05' }
+        { name: currentLang === 'ar' ? 'أحمد محمد' : 'Ahmed Mohamed', email: 'ahmed@example.com', role: currentLang === 'ar' ? 'مدير' : 'Manager', status: currentLang === 'ar' ? 'نشط' : 'Active', date: '2024-01-15' },
+        { name: currentLang === 'ar' ? 'فاطمة علي' : 'Fatima Ali', email: 'fatima@example.com', role: currentLang === 'ar' ? 'محرر' : 'Editor', status: currentLang === 'ar' ? 'نشط' : 'Active', date: '2024-02-20' },
+        { name: currentLang === 'ar' ? 'محمد حسن' : 'Mohamed Hassan', email: 'mohamed@example.com', role: currentLang === 'ar' ? 'مستخدم' : 'User', status: currentLang === 'ar' ? 'غير نشط' : 'Inactive', date: '2024-03-10' },
+        { name: currentLang === 'ar' ? 'سارة أحمد' : 'Sara Ahmed', email: 'sara@example.com', role: currentLang === 'ar' ? 'محرر' : 'Editor', status: currentLang === 'ar' ? 'نشط' : 'Active', date: '2024-04-05' }
     ];
     
     const tbody = document.getElementById('usersTableBody');
@@ -712,8 +926,8 @@ function loadUsersData() {
             <tr>
                 <td>${user.name}</td>
                 <td>${user.email}</td>
-                <td><span class="role-badge ${user.role}">${user.role}</span></td>
-                <td><span class="status-badge ${user.status === getTranslatedText('active') ? 'active' : 'inactive'}">${user.status}</span></td>
+                <td><span class="role-badge ${user.role.toLowerCase()}">${user.role}</span></td>
+                <td><span class="status-badge ${user.status === (currentLang === 'ar' ? 'نشط' : 'Active') ? 'active' : 'inactive'}">${user.status}</span></td>
                 <td>${user.date}</td>
                 <td>
                     <button class="action-btn" onclick="editUser('${user.email}')">
@@ -725,6 +939,85 @@ function loadUsersData() {
                 </td>
             </tr>
         `).join('');
+        
+        // Update language for users table
+        if (window.translations && typeof window.translations.updatePageLanguage === 'function') {
+            // Update table headers
+            const tableHeaders = tbody.closest('.table-container').querySelectorAll('th[data-translate]');
+            tableHeaders.forEach(header => {
+                const key = header.getAttribute('data-translate');
+                if (key) {
+                    header.textContent = window.translations.t(key);
+                }
+            });
+            
+            // Update table rows
+            const rows = tbody.querySelectorAll('tr');
+            rows.forEach(row => {
+                // Update user names
+                const nameCell = row.querySelector('td:first-child');
+                if (nameCell) {
+                    const name = nameCell.textContent;
+                    if (name === 'Ahmed Mohamed') {
+                        nameCell.textContent = currentLang === 'ar' ? 'أحمد محمد' : 'Ahmed Mohamed';
+                    } else if (name === 'Fatima Ali') {
+                        nameCell.textContent = currentLang === 'ar' ? 'فاطمة علي' : 'Fatima Ali';
+                    } else if (name === 'Mohamed Hassan') {
+                        nameCell.textContent = currentLang === 'ar' ? 'محمد حسن' : 'Mohamed Hassan';
+                    } else if (name === 'Sara Ahmed') {
+                        nameCell.textContent = currentLang === 'ar' ? 'سارة أحمد' : 'Sara Ahmed';
+                    } else if (name === 'أحمد محمد') {
+                        nameCell.textContent = currentLang === 'ar' ? 'أحمد محمد' : 'Ahmed Mohamed';
+                    } else if (name === 'فاطمة علي') {
+                        nameCell.textContent = currentLang === 'ar' ? 'فاطمة علي' : 'Fatima Ali';
+                    } else if (name === 'محمد حسن') {
+                        nameCell.textContent = currentLang === 'ar' ? 'محمد حسن' : 'Mohamed Hassan';
+                    } else if (name === 'سارة أحمد') {
+                        nameCell.textContent = currentLang === 'ar' ? 'سارة أحمد' : 'Sara Ahmed';
+                    }
+                }
+                
+                // Update role badges
+                const roleCell = row.querySelector('td:nth-child(3)');
+                if (roleCell) {
+                    const roleBadge = roleCell.querySelector('.role-badge');
+                    if (roleBadge) {
+                        const role = roleBadge.textContent;
+                        if (role === 'Manager') {
+                            roleBadge.textContent = currentLang === 'ar' ? 'مدير' : 'Manager';
+                        } else if (role === 'Editor') {
+                            roleBadge.textContent = currentLang === 'ar' ? 'محرر' : 'Editor';
+                        } else if (role === 'User') {
+                            roleBadge.textContent = currentLang === 'ar' ? 'مستخدم' : 'User';
+                        } else if (role === 'مدير') {
+                            roleBadge.textContent = currentLang === 'ar' ? 'مدير' : 'Manager';
+                        } else if (role === 'محرر') {
+                            roleBadge.textContent = currentLang === 'ar' ? 'محرر' : 'Editor';
+                        } else if (role === 'مستخدم') {
+                            roleBadge.textContent = currentLang === 'ar' ? 'مستخدم' : 'User';
+                        }
+                    }
+                }
+                
+                // Update status badges
+                const statusCell = row.querySelector('td:nth-child(4)');
+                if (statusCell) {
+                    const statusBadge = statusCell.querySelector('.status-badge');
+                    if (statusBadge) {
+                        const status = statusBadge.textContent;
+                        if (status === 'Active') {
+                            statusBadge.textContent = currentLang === 'ar' ? 'نشط' : 'Active';
+                        } else if (status === 'Inactive') {
+                            statusBadge.textContent = currentLang === 'ar' ? 'غير نشط' : 'Inactive';
+                        } else if (status === 'نشط') {
+                            statusBadge.textContent = currentLang === 'ar' ? 'نشط' : 'Active';
+                        } else if (status === 'غير نشط') {
+                            statusBadge.textContent = currentLang === 'ar' ? 'غير نشط' : 'Inactive';
+                        }
+                    }
+                }
+            });
+        }
     }
 }
 
@@ -792,11 +1085,13 @@ function loadPaymentsData() {
 }
 
 function loadActivityData() {
+    const currentLang = window.translations ? window.translations.currentLanguage() : 'ar';
+    
     const activities = [
-        { type: 'user', message: 'تم إضافة مستخدم جديد', user: 'أحمد محمد', time: 'منذ 5 دقائق' },
-        { type: 'page', message: 'تم تحديث الصفحة الرئيسية', user: 'فاطمة علي', time: 'منذ 15 دقيقة' },
-        { type: 'payment', message: 'تم استلام دفعة جديدة', user: 'محمد حسن', time: 'منذ ساعة' },
-        { type: 'analytics', message: 'تم تحديث التحليلات', user: 'سارة أحمد', time: 'منذ ساعتين' }
+        { type: 'user', message: currentLang === 'ar' ? 'تم إضافة مستخدم جديد' : 'New user added', user: currentLang === 'ar' ? 'أحمد محمد' : 'Ahmed Mohamed', time: currentLang === 'ar' ? 'منذ 5 دقائق' : '5 minutes ago' },
+        { type: 'page', message: currentLang === 'ar' ? 'تم تحديث الصفحة الرئيسية' : 'Home page updated', user: currentLang === 'ar' ? 'فاطمة علي' : 'Fatima Ali', time: currentLang === 'ar' ? 'منذ 15 دقيقة' : '15 minutes ago' },
+        { type: 'payment', message: currentLang === 'ar' ? 'تم استلام دفعة جديدة' : 'New payment received', user: currentLang === 'ar' ? 'محمد حسن' : 'Mohamed Hassan', time: currentLang === 'ar' ? 'منذ ساعة' : '1 hour ago' },
+        { type: 'analytics', message: currentLang === 'ar' ? 'تم تحديث التحليلات' : 'Analytics updated', user: currentLang === 'ar' ? 'سارة أحمد' : 'Sara Ahmed', time: currentLang === 'ar' ? 'منذ ساعتين' : '2 hours ago' }
     ];
     
     const activityList = document.getElementById('activityList');
@@ -834,9 +1129,18 @@ function generateCalendar() {
     const currentMonth = currentDate.getMonth();
     const currentYear = currentDate.getYear();
     
-    // Update month display
-    const monthNames = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 
+    // Update month display with translation support
+    const currentLang = window.translations ? window.translations.currentLanguage() : 'ar';
+    let monthNames;
+    
+    if (currentLang === 'ar') {
+        monthNames = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 
                        'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    } else {
+        monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                     'July', 'August', 'September', 'October', 'November', 'December'];
+    }
+    
     document.getElementById('currentMonth').textContent = `${monthNames[currentMonth]} ${currentYear + 1900}`;
     
     // Generate calendar days
@@ -878,16 +1182,22 @@ function generateCalendar() {
 
 function previousMonth() {
     // Implementation for previous month
-    showNotification('الشهر السابق', 'info');
+    const currentLang = window.translations ? window.translations.currentLanguage() : 'ar';
+    const message = currentLang === 'ar' ? 'الشهر السابق' : 'Previous Month';
+    showNotification(message, 'info');
 }
 
 function nextMonth() {
     // Implementation for next month
-    showNotification('الشهر التالي', 'info');
+    const currentLang = window.translations ? window.translations.currentLanguage() : 'ar';
+    const message = currentLang === 'ar' ? 'الشهر التالي' : 'Next Month';
+    showNotification(message, 'info');
 }
 
 function selectDate(day) {
-    showNotification(`تم اختيار اليوم ${day}`, 'info');
+    const currentLang = window.translations ? window.translations.currentLanguage() : 'ar';
+    const message = currentLang === 'ar' ? `تم اختيار اليوم ${day}` : `Day ${day} selected`;
+    showNotification(message, 'info');
 }
 
 // AI Chatbot Functions
@@ -1648,6 +1958,395 @@ function setupLogoutMenu() {
         }
     });
 }
+
+// Page Management Functions
+function initializePages() {
+    // Load pages data from localStorage
+    const savedPages = localStorage.getItem('skylinePages');
+    if (savedPages) {
+        pagesList = JSON.parse(savedPages);
+    }
+    
+    // Update pages display
+    updatePagesDisplay();
+    
+    // Setup search functionality
+    setupPageSearch();
+    
+    // Setup filter functionality
+    setupPageFilter();
+}
+
+// Show add page modal
+function showAddPageModal() {
+    const modal = document.getElementById('addPageModal');
+    if (modal) {
+        modal.style.display = 'block';
+        document.getElementById('modalOverlay').classList.add('active');
+        
+        // Auto-generate slug from title
+        const titleInput = document.getElementById('pageTitle');
+        const slugInput = document.getElementById('pageSlug');
+        
+        titleInput.addEventListener('input', function() {
+            const slug = titleInput.value
+                .toLowerCase()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .trim();
+            slugInput.value = slug;
+        });
+    }
+}
+
+// Add new page
+function addNewPage(event) {
+    event.preventDefault();
+    
+    const formData = new FormData(event.target);
+    const pageData = {
+        id: Date.now(),
+        title: formData.get('title'),
+        slug: formData.get('slug'),
+        content: formData.get('content'),
+        status: formData.get('status'),
+        template: formData.get('template'),
+        description: formData.get('description'),
+        keywords: formData.get('keywords'),
+        views: 0,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+    };
+    
+    // Add to pages list
+    pagesList.push(pageData);
+    
+    // Save to localStorage
+    localStorage.setItem('skylinePages', JSON.stringify(pagesList));
+    
+    // Update display
+    updatePagesDisplay();
+    
+    // Close modal
+    closeModal('addPageModal');
+    
+    // Reset form
+    event.target.reset();
+    
+    // Show success notification
+    showNotification('تم إضافة الصفحة بنجاح', 'success');
+}
+
+// Edit page
+function editPage(pageId) {
+    const page = pagesList.find(p => p.id === pageId);
+    if (page) {
+        showNotification('سيتم إضافة ميزة التعديل قريباً', 'info');
+    }
+}
+
+// Delete page
+function deletePage(pageId) {
+    if (confirm('هل أنت متأكد من حذف هذه الصفحة؟')) {
+        pagesList = pagesList.filter(p => p.id !== pageId);
+        localStorage.setItem('skylinePages', JSON.stringify(pagesList));
+        updatePagesDisplay();
+        showNotification('تم حذف الصفحة بنجاح', 'success');
+    }
+}
+
+// Preview page
+function previewPage(pageId) {
+    const page = pagesList.find(p => p.id === pageId);
+    if (page) {
+        showNotification('سيتم إضافة ميزة المعاينة قريباً', 'info');
+    }
+}
+
+// Update pages display
+function updatePagesDisplay() {
+    const pagesGrid = document.getElementById('pagesGrid');
+    if (!pagesGrid) return;
+    
+    // Clear existing content
+    pagesGrid.innerHTML = '';
+    
+    // Add sample pages if no pages exist
+    if (pagesList.length === 0) {
+        const currentLang = window.translations ? window.translations.currentLanguage() : 'ar';
+        
+        pagesList = [
+            {
+                id: 1,
+                title: currentLang === 'ar' ? 'الصفحة الرئيسية' : 'Home Page',
+                slug: 'home',
+                content: currentLang === 'ar' ? 'الصفحة الرئيسية للموقع مع معلومات الشركة والخدمات المقدمة...' : 'Home page of the website with company information and services offered...',
+                status: 'published',
+                template: 'default',
+                description: currentLang === 'ar' ? 'الصفحة الرئيسية' : 'Home Page',
+                keywords: currentLang === 'ar' ? 'الرئيسية, الصفحة الرئيسية' : 'home, main page',
+                views: 1234,
+                createdAt: '2024-01-15T00:00:00.000Z',
+                updatedAt: '2024-01-15T00:00:00.000Z'
+            },
+            {
+                id: 2,
+                title: currentLang === 'ar' ? 'من نحن' : 'About Us',
+                slug: 'about',
+                content: currentLang === 'ar' ? 'صفحة تحتوي على معلومات عن الشركة وتاريخها وإنجازاتها...' : 'Page containing information about the company, its history and achievements...',
+                status: 'published',
+                template: 'default',
+                description: currentLang === 'ar' ? 'صفحة من نحن' : 'About Us Page',
+                keywords: currentLang === 'ar' ? 'من نحن, الشركة, التاريخ' : 'about us, company, history',
+                views: 856,
+                createdAt: '2024-01-10T00:00:00.000Z',
+                updatedAt: '2024-01-10T00:00:00.000Z'
+            },
+            {
+                id: 3,
+                title: currentLang === 'ar' ? 'الخدمات' : 'Services',
+                slug: 'services',
+                content: currentLang === 'ar' ? 'صفحة تحتوي على قائمة الخدمات المقدمة من الشركة...' : 'Page containing a list of services offered by the company...',
+                status: 'draft',
+                template: 'default',
+                description: currentLang === 'ar' ? 'صفحة الخدمات' : 'Services Page',
+                keywords: currentLang === 'ar' ? 'الخدمات, قائمة الخدمات' : 'services, service list',
+                views: 0,
+                createdAt: '2024-01-20T00:00:00.000Z',
+                updatedAt: '2024-01-20T00:00:00.000Z'
+            }
+        ];
+        localStorage.setItem('skylinePages', JSON.stringify(pagesList));
+    }
+    
+    // Render pages
+    pagesList.forEach(page => {
+        const pageCard = createPageCard(page);
+        pagesGrid.appendChild(pageCard);
+    });
+    
+    // Update language for page cards
+    if (window.translations && typeof window.translations.updatePageLanguage === 'function') {
+        // Trigger a mini language update for page cards
+        const pageCards = document.querySelectorAll('.page-card');
+        pageCards.forEach(card => {
+            // Update status text
+            const statusElement = card.querySelector('.page-status');
+            if (statusElement) {
+                const status = statusElement.getAttribute('data-translate');
+                if (status) {
+                    statusElement.textContent = window.translations.t(status);
+                }
+            }
+            
+            // Update views text
+            const viewsElement = card.querySelector('.page-views span[data-translate="views"]');
+            if (viewsElement) {
+                viewsElement.textContent = window.translations.t('views');
+            }
+            
+            // Update page titles and content
+            const titleElement = card.querySelector('.page-header h3');
+            const contentElement = card.querySelector('.page-content p');
+            const currentLang = window.translations.currentLanguage();
+            
+            if (titleElement) {
+                const title = titleElement.textContent;
+                if (title === 'الصفحة الرئيسية' || title === 'Home Page') {
+                    titleElement.textContent = currentLang === 'ar' ? 'الصفحة الرئيسية' : 'Home Page';
+                } else if (title === 'من نحن' || title === 'About Us') {
+                    titleElement.textContent = currentLang === 'ar' ? 'من نحن' : 'About Us';
+                } else if (title === 'الخدمات' || title === 'Services') {
+                    titleElement.textContent = currentLang === 'ar' ? 'الخدمات' : 'Services';
+                }
+            }
+            
+            if (contentElement) {
+                const content = contentElement.textContent;
+                if (content.includes('الصفحة الرئيسية للموقع') || content.includes('Home page of the website')) {
+                    contentElement.textContent = currentLang === 'ar' ? 
+                        'الصفحة الرئيسية للموقع مع معلومات الشركة والخدمات المقدمة...' : 
+                        'Home page of the website with company information and services offered...';
+                } else if (content.includes('صفحة تحتوي على معلومات عن الشركة') || content.includes('Page containing information about the company')) {
+                    contentElement.textContent = currentLang === 'ar' ? 
+                        'صفحة تحتوي على معلومات عن الشركة وتاريخها وإنجازاتها...' : 
+                        'Page containing information about the company, its history and achievements...';
+                } else if (content.includes('صفحة تحتوي على قائمة الخدمات') || content.includes('Page containing a list of services')) {
+                    contentElement.textContent = currentLang === 'ar' ? 
+                        'صفحة تحتوي على قائمة الخدمات المقدمة من الشركة...' : 
+                        'Page containing a list of services offered by the company...';
+                }
+            }
+        });
+    }
+}
+
+// Create page card element
+function createPageCard(page) {
+    const card = document.createElement('div');
+    card.className = 'page-card';
+    
+    const statusText = getStatusText(page.status);
+    const statusClass = page.status;
+    const currentLang = window.translations ? window.translations.currentLanguage() : 'ar';
+    
+    // Get button titles based on language
+    const previewTitle = currentLang === 'ar' ? 'معاينة' : 'Preview';
+    const editTitle = currentLang === 'ar' ? 'تعديل' : 'Edit';
+    const deleteTitle = currentLang === 'ar' ? 'حذف' : 'Delete';
+    
+    card.innerHTML = `
+        <div class="page-header">
+            <h3>${page.title}</h3>
+            <span class="page-status ${statusClass}" data-translate="${page.status}">${statusText}</span>
+        </div>
+        <div class="page-content">
+            <p>${page.content}</p>
+        </div>
+        <div class="page-meta">
+            <span class="page-views"><i class="fas fa-eye"></i> ${page.views} <span data-translate="views">${currentLang === 'ar' ? 'مشاهدات' : 'Views'}</span></span>
+            <span class="page-date">${formatDate(page.createdAt)}</span>
+        </div>
+        <div class="page-actions">
+            <button class="btn-icon" title="${previewTitle}" onclick="previewPage(${page.id})">
+                <i class="fas fa-eye"></i>
+            </button>
+            <button class="btn-icon" title="${editTitle}" onclick="editPage(${page.id})">
+                <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn-icon" title="${deleteTitle}" onclick="deletePage(${page.id})">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    `;
+    
+    return card;
+}
+
+// Setup page search
+function setupPageSearch() {
+    const searchInput = document.getElementById('pageSearch');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            filterPages(searchTerm, null);
+        });
+    }
+}
+
+// Setup page filter
+function setupPageFilter() {
+    const filterSelect = document.getElementById('pageStatusFilter');
+    if (filterSelect) {
+        filterSelect.addEventListener('change', function() {
+            const statusFilter = this.value;
+            const searchTerm = document.getElementById('pageSearch')?.value.toLowerCase() || '';
+            filterPages(searchTerm, statusFilter);
+        });
+    }
+}
+
+// Filter pages
+function filterPages(searchTerm, statusFilter) {
+    const pagesGrid = document.getElementById('pagesGrid');
+    if (!pagesGrid) return;
+    
+    let filteredPages = pagesList;
+    
+    // Apply search filter
+    if (searchTerm) {
+        filteredPages = filteredPages.filter(page => 
+            page.title.toLowerCase().includes(searchTerm) ||
+            page.content.toLowerCase().includes(searchTerm) ||
+            page.slug.toLowerCase().includes(searchTerm)
+        );
+    }
+    
+    // Apply status filter
+    if (statusFilter) {
+        filteredPages = filteredPages.filter(page => page.status === statusFilter);
+    }
+    
+    // Update display
+    pagesGrid.innerHTML = '';
+    filteredPages.forEach(page => {
+        const pageCard = createPageCard(page);
+        pagesGrid.appendChild(pageCard);
+    });
+    
+    // Update language for filtered page cards
+    if (window.translations && typeof window.translations.updatePageLanguage === 'function') {
+        const pageCards = document.querySelectorAll('.page-card');
+        pageCards.forEach(card => {
+            // Update status text
+            const statusElement = card.querySelector('.page-status');
+            if (statusElement) {
+                const status = statusElement.getAttribute('data-translate');
+                if (status) {
+                    statusElement.textContent = window.translations.t(status);
+                }
+            }
+            
+            // Update views text
+            const viewsElement = card.querySelector('.page-views span[data-translate="views"]');
+            if (viewsElement) {
+                viewsElement.textContent = window.translations.t('views');
+            }
+            
+            // Update page titles and content
+            const titleElement = card.querySelector('.page-header h3');
+            const contentElement = card.querySelector('.page-content p');
+            const currentLang = window.translations.currentLanguage();
+            
+            if (titleElement) {
+                const title = titleElement.textContent;
+                if (title === 'الصفحة الرئيسية' || title === 'Home Page') {
+                    titleElement.textContent = currentLang === 'ar' ? 'الصفحة الرئيسية' : 'Home Page';
+                } else if (title === 'من نحن' || title === 'About Us') {
+                    titleElement.textContent = currentLang === 'ar' ? 'من نحن' : 'About Us';
+                } else if (title === 'الخدمات' || title === 'Services') {
+                    titleElement.textContent = currentLang === 'ar' ? 'الخدمات' : 'Services';
+                }
+            }
+            
+            if (contentElement) {
+                const content = contentElement.textContent;
+                if (content.includes('الصفحة الرئيسية للموقع') || content.includes('Home page of the website')) {
+                    contentElement.textContent = currentLang === 'ar' ? 
+                        'الصفحة الرئيسية للموقع مع معلومات الشركة والخدمات المقدمة...' : 
+                        'Home page of the website with company information and services offered...';
+                } else if (content.includes('صفحة تحتوي على معلومات عن الشركة') || content.includes('Page containing information about the company')) {
+                    contentElement.textContent = currentLang === 'ar' ? 
+                        'صفحة تحتوي على معلومات عن الشركة وتاريخها وإنجازاتها...' : 
+                        'Page containing information about the company, its history and achievements...';
+                } else if (content.includes('صفحة تحتوي على قائمة الخدمات') || content.includes('Page containing a list of services')) {
+                    contentElement.textContent = currentLang === 'ar' ? 
+                        'صفحة تحتوي على قائمة الخدمات المقدمة من الشركة...' : 
+                        'Page containing a list of services offered by the company...';
+                }
+            }
+        });
+    }
+}
+
+// Helper functions
+function getStatusText(status) {
+    const statusMap = {
+        'published': 'منشور',
+        'draft': 'مسودة',
+        'private': 'خاص'
+    };
+    return statusMap[status] || status;
+}
+
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('ar-SA');
+}
+
+// Initialize pages list
+let pagesList = [];
 
 
 

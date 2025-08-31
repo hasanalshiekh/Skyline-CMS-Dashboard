@@ -6,47 +6,66 @@ const users = {
     'admin': {
         password: 'admin123',
         role: 'admin',
-        name: window.translations ? window.translations.t('systemAdmin') : 'مدير النظام',
+        name: 'System Administrator',
         permissions: ['dashboard', 'users', 'pages', 'analytics', 'calendar', 'payments', 'settings']
     },
     'user': {
         password: 'user123',
         role: 'user',
-        name: window.translations ? window.translations.t('regularUser') : 'مستخدم عادي',
+        name: 'Regular User',
         permissions: ['dashboard', 'pages', 'calendar']
     }
 };
 
 // Initialize login page
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize translations first
-    if (window.translations) {
-        window.translations.updatePageLanguage();
-        updateLanguageButtons();
-    }
-    
     initializeLoginPage();
     checkExistingSession();
+    loadRememberMeState();
 });
 
 // Initialize login page functionality
 function initializeLoginPage() {
-    const loginForm = document.getElementById('loginForm');
-    const usernameInput = document.getElementById('username');
-    const passwordInput = document.getElementById('password');
+    const loginForm = document.querySelector('.loginbox');
+    const usernameInput = loginForm.querySelector('input[type="text"]');
+    const passwordInput = loginForm.querySelector('input[type="password"]');
+    const submitButton = loginForm.querySelector('input[type="submit"]');
     
     // Add form submit event listener
-    loginForm.addEventListener('submit', handleLogin);
+    submitButton.addEventListener('click', handleLogin);
     
     // Add input event listeners for real-time validation
     usernameInput.addEventListener('input', clearError);
     passwordInput.addEventListener('input', clearError);
     
     // Add enter key support
+    usernameInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            passwordInput.focus();
+        }
+    });
+    
     passwordInput.addEventListener('keypress', function(e) {
         if (e.key === 'Enter') {
             handleLogin(e);
         }
+    });
+    
+    // Add focus effects
+    usernameInput.addEventListener('focus', function() {
+        this.parentElement.classList.add('focused');
+    });
+    
+    usernameInput.addEventListener('blur', function() {
+        this.parentElement.classList.remove('focused');
+    });
+    
+    passwordInput.addEventListener('focus', function() {
+        this.parentElement.classList.add('focused');
+    });
+    
+    passwordInput.addEventListener('blur', function() {
+        this.parentElement.classList.remove('focused');
     });
 }
 
@@ -54,13 +73,13 @@ function initializeLoginPage() {
 function handleLogin(event) {
     event.preventDefault();
     
-    const username = document.getElementById('username').value.trim();
-    const password = document.getElementById('password').value;
+    const username = document.querySelector('input[type="text"]').value.trim();
+    const password = document.querySelector('input[type="password"]').value;
     const rememberMe = document.getElementById('rememberMe').checked;
     
     // Validate inputs
     if (!username || !password) {
-        showError(window.translations ? window.translations.t('fillAllFields') : 'يرجى ملء جميع الحقول المطلوبة');
+        showError('Please fill in all fields');
         return;
     }
     
@@ -91,6 +110,15 @@ function authenticateUser(username, password, rememberMe) {
         // Save session
         saveSession(sessionData);
         
+        // Save remember me state
+        if (rememberMe) {
+            localStorage.setItem('rememberMe', 'true');
+            localStorage.setItem('savedUsername', username);
+        } else {
+            localStorage.removeItem('rememberMe');
+            localStorage.removeItem('savedUsername');
+        }
+        
         // Show success message
         showSuccessMessage();
         
@@ -102,11 +130,11 @@ function authenticateUser(username, password, rememberMe) {
     } else {
         // Login failed
         setLoadingState(false);
-        showError(window.translations ? window.translations.t('invalidCredentials') : 'اسم المستخدم أو كلمة المرور غير صحيحة');
+        showError('Invalid username or password');
         
         // Clear password field
-        document.getElementById('password').value = '';
-        document.getElementById('password').focus();
+        document.querySelector('input[type="password"]').value = '';
+        document.querySelector('input[type="password"]').focus();
     }
 }
 
@@ -149,63 +177,76 @@ function getSession() {
 function clearSession() {
     localStorage.removeItem('skylineSession');
     sessionStorage.removeItem('skylineSession');
-}
-
-// Toggle password visibility
-function togglePassword() {
-    const passwordInput = document.getElementById('password');
-    const passwordIcon = document.getElementById('passwordIcon');
-    
-    if (isPasswordVisible) {
-        passwordInput.type = 'password';
-        passwordIcon.className = 'fas fa-eye';
-        isPasswordVisible = false;
-    } else {
-        passwordInput.type = 'text';
-        passwordIcon.className = 'fas fa-eye-slash';
-        isPasswordVisible = true;
-    }
+    localStorage.removeItem('rememberMe');
+    localStorage.removeItem('savedUsername');
 }
 
 // Show error message
 function showError(message) {
-    const errorMessage = document.getElementById('errorMessage');
-    const errorText = document.getElementById('errorText');
+    // Create error element if it doesn't exist
+    let errorElement = document.querySelector('.error-message');
+    if (!errorElement) {
+        errorElement = document.createElement('div');
+        errorElement.className = 'error-message';
+        errorElement.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(14, 165, 233, 0.9);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.3);
+            z-index: 1000;
+            animation: slideInRight 0.3s ease-out;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 500;
+        `;
+        document.body.appendChild(errorElement);
+    }
     
-    errorText.textContent = message;
-    errorMessage.style.display = 'flex';
+    errorElement.textContent = message;
+    errorElement.style.display = 'block';
     
     // Auto-hide error after 5 seconds
     setTimeout(() => {
-        errorMessage.style.display = 'none';
+        errorElement.style.display = 'none';
     }, 5000);
 }
 
 // Clear error message
 function clearError() {
-    const errorMessage = document.getElementById('errorMessage');
-    errorMessage.style.display = 'none';
+    const errorElement = document.querySelector('.error-message');
+    if (errorElement) {
+        errorElement.style.display = 'none';
+    }
 }
 
 // Show success message
 function showSuccessMessage() {
-    const loginBtn = document.querySelector('.login-btn');
-    const btnText = loginBtn.querySelector('span');
+    const submitButton = document.querySelector('input[type="submit"]');
+    const originalValue = submitButton.value;
     
-    btnText.textContent = window.translations ? window.translations.t('loginSuccess') : 'تم تسجيل الدخول بنجاح!';
-    loginBtn.style.background = 'linear-gradient(135deg, #28a745 0%, #20c997 100%)';
+    submitButton.value = 'Success!';
+    submitButton.style.background = 'linear-gradient(135deg, #0ea5e9, #0284c7)';
+    submitButton.style.transform = 'scale(1.05)';
 }
 
 // Set loading state
 function setLoadingState(loading) {
-    const loginBtn = document.querySelector('.login-btn');
+    const submitButton = document.querySelector('input[type="submit"]');
+    const loginbox = document.querySelector('.loginbox');
     
     if (loading) {
-        loginBtn.classList.add('loading');
-        loginBtn.disabled = true;
+        loginbox.classList.add('loading');
+        submitButton.value = 'Signing in...';
+        submitButton.disabled = true;
     } else {
-        loginBtn.classList.remove('loading');
-        loginBtn.disabled = false;
+        loginbox.classList.remove('loading');
+        submitButton.value = 'Sign in';
+        submitButton.disabled = false;
     }
 }
 
@@ -233,19 +274,40 @@ function logout() {
     window.location.href = 'login.html';
 }
 
-// Update language buttons
-function updateLanguageButtons() {
-    const currentLang = window.translations ? window.translations.currentLanguage() : 'ar';
-    const langButtons = document.querySelectorAll('.lang-btn');
-    
-    langButtons.forEach(btn => {
-        const btnLang = btn.getAttribute('data-lang');
-        if (btnLang === currentLang) {
-            btn.classList.add('active');
-        } else {
-            btn.classList.remove('active');
+// Add CSS animations
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
         }
-    });
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    .loginbox.focused input {
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+`;
+document.head.appendChild(style);
+
+// Load Remember Me State
+function loadRememberMeState() {
+    const rememberMe = localStorage.getItem('rememberMe');
+    const savedUsername = localStorage.getItem('savedUsername');
+    
+    if (rememberMe === 'true' && savedUsername) {
+        // Check if remember me is enabled
+        document.getElementById('rememberMe').checked = true;
+        document.getElementById('username').value = savedUsername;
+        
+        // Focus on password field
+        document.getElementById('password').focus();
+    }
 }
 
 // Export functions for use in dashboard

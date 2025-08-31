@@ -332,373 +332,516 @@
                         </button>
                     </div>
                     
-                                         <div class="users-table-container">
-                         <div class="table-filters">
-                             <div class="search-filter">
-                                 <i class="fas fa-search"></i>
-                                 <input type="text" data-placeholder="searchUsers" placeholder="البحث في المستخدمين...">
-                             </div>
-                             <div class="filter-actions">
-                                 <select class="filter-select">
-                                     <option data-translate="allRoles">جميع الأدوار</option>
-                                     <option data-translate="manager">مدير</option>
-                                     <option data-translate="editor">محرر</option>
-                                     <option data-translate="user">مستخدم</option>
-                                 </select>
-                                 <button class="filter-btn">
-                                     <i class="fas fa-filter"></i>
-                                     <span data-translate="filter">تصفية</span>
-                                 </button>
-                             </div>
-                         </div>
-                         
-                         <div class="table-container">
-                             <table class="data-table">
-                                 <thead>
-                                     <tr>
-                                         <th data-translate="userTable.user">المستخدم</th>
-                                         <th data-translate="userTable.email">البريد الإلكتروني</th>
-                                         <th data-translate="userTable.role">الدور</th>
-                                         <th data-translate="userTable.status">الحالة</th>
-                                         <th data-translate="userTable.registrationDate">تاريخ التسجيل</th>
-                                         <th data-translate="userTable.actions">الإجراءات</th>
-                                     </tr>
-                                 </thead>
-                                 <tbody id="usersTableBody">
-                                     <!-- Users data will be loaded here -->
-                                 </tbody>
-                             </table>
-                         </div>
-                     </div>
-                </section>
-
-                                 <!-- Pages Section -->
-                 <section id="pages-section" class="dashboard-section">
-                     <div class="section-header">
-                         <h1 data-translate="pageManagement">إدارة الصفحات</h1>
-                         <button class="add-btn" onclick="showAddPageModal()">
-                             <i class="fas fa-plus"></i>
-                             <span data-translate="addPage">إضافة صفحة</span>
-                         </button>
-                     </div>
-                    
-                    <div class="pages-grid" id="pagesGrid">
-                        <!-- Pages will be loaded here -->
+                    <div class="users-table-container">
+                        <div class="table-filters">
+                            <div class="search-filter">
+                                <i class="fas fa-search"></i>
+                                <input type="text" data-placeholder="searchUsers" placeholder="البحث في المستخدمين...">
+                            </div>
+                            <div class="filter-actions">
+                                <select class="filter-select">
+                                    <option data-translate="allRoles">جميع الأدوار</option>
+                                    <option data-translate="manager">مدير</option>
+                                    <option data-translate="editor">محرر</option>
+                                    <option data-translate="user">مستخدم</option>
+                                </select>
+                                <button class="filter-btn">
+                                    <i class="fas fa-filter"></i>
+                                    <span data-translate="filter">تصفية</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th data-translate="userTable.user">المستخدم</th>
+                                        <th data-translate="userTable.email">البريد الإلكتروني</th>
+                                        <th data-translate="userTable.role">الدور</th>
+                                        <th data-translate="userTable.status">الحالة</th>
+                                        <th data-translate="userTable.registrationDate">تاريخ التسجيل</th>
+                                        <th data-translate="userTable.actions">الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <!-- Users data will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </section>
 
-                                 <!-- Analytics Section -->
-                 <section id="analytics-section" class="dashboard-section">
-                     <div class="section-header">
-                         <h1 data-translate="analyticsTitle">التحليلات</h1>
-                         <div class="date-picker">
-                             <input type="date" id="startDate">
-                             <span data-translate="to">إلى</span>
-                             <input type="date" id="endDate">
-                             <button class="apply-btn" data-translate="apply">تطبيق</button>
-                         </div>
-                     </div>
-                     
-                     <div class="analytics-stats">
-                         <div class="stat-card">
-                             <div class="stat-icon blue">
-                                 <i class="fas fa-eye"></i>
-                             </div>
-                             <div class="stat-content">
-                                 <h3 id="total-visits">18,450</h3>
-                                 <p data-translate="totalVisits">إجمالي الزيارات</p>
-                                 <span class="stat-change positive">+12.5%</span>
-                             </div>
-                         </div>
-                         
-                         <div class="stat-card">
-                             <div class="stat-icon green">
-                                 <i class="fas fa-users"></i>
-                             </div>
-                             <div class="stat-content">
-                                 <h3 id="unique-visitors">8,234</h3>
-                                 <p data-translate="uniqueVisitors">الزوار الفريدون</p>
-                                 <span class="stat-change positive">+8.2%</span>
-                             </div>
-                         </div>
-                         
-                         <div class="stat-card">
-                             <div class="stat-icon purple">
-                                 <i class="fas fa-clock"></i>
-                             </div>
-                             <div class="stat-content">
-                                 <h3 id="avg-session">4:32</h3>
-                                 <p data-translate="avgSession">متوسط الجلسة</p>
-                                 <span class="stat-change positive">+5.3%</span>
-                             </div>
-                         </div>
-                         
-                         <div class="stat-card">
-                             <div class="stat-icon orange">
-                                 <i class="fas fa-percentage"></i>
-                             </div>
-                             <div class="stat-content">
-                                 <h3 id="bounce-rate">23.5%</h3>
-                                 <p data-translate="bounceRate">معدل الارتداد</p>
-                                 <span class="stat-change negative">-2.1%</span>
-                             </div>
-                         </div>
-                     </div>
-                     
-                     <div class="analytics-grid">
-                         <div class="analytics-card">
-                             <h3 data-translate="siteVisits">زيارات الموقع</h3>
-                             <canvas id="visitsChart"></canvas>
-                         </div>
-                         <div class="analytics-card">
-                             <h3 data-translate="visitSources">مصادر الزيارات</h3>
-                             <canvas id="sourcesChart"></canvas>
-                         </div>
-                     </div>
-                 </section>
-
-                                 <!-- Calendar Section -->
-                 <section id="calendar-section" class="dashboard-section">
-                     <div class="section-header">
-                         <h1 data-translate="calendarTitle">التقويم</h1>
-                         <button class="add-btn" onclick="showAddEventModal()">
-                             <i class="fas fa-plus"></i>
-                             <span data-translate="addEvent">إضافة حدث</span>
-                         </button>
-                     </div>
+                <!-- Pages Section -->
+                <section id="pages-section" class="dashboard-section">
+                    <div class="section-header">
+                        <h1 data-translate="pageManagement">إدارة الصفحات</h1>
+                        <div class="header-actions">
+                            <div class="search-box">
+                                <input type="text" id="pageSearch" data-placeholder="search" placeholder="البحث في الصفحات...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="filter-dropdown">
+                                <select id="pageStatusFilter">
+                                    <option value="" data-translate="allStatuses">جميع الحالات</option>
+                                    <option value="published" data-translate="published">منشور</option>
+                                    <option value="draft" data-translate="draft">مسودة</option>
+                                    <option value="private" data-translate="private">خاص</option>
+                                </select>
+                            </div>
+                            <button class="add-btn" onclick="showAddPageModal()">
+                                <i class="fas fa-plus"></i>
+                                <span data-translate="addPage">إضافة صفحة</span>
+                            </button>
+                        </div>
+                    </div>
                     
-                                         <div class="calendar-container">
-                         <div class="calendar-header">
-                             <button class="calendar-nav" onclick="previousMonth()" title="الشهر السابق">
-                                 <i class="fas fa-chevron-right"></i>
-                             </button>
-                             <h2 id="currentMonth">أغسطس 2024</h2>
-                             <button class="calendar-nav" onclick="nextMonth()" title="الشهر التالي">
-                                 <i class="fas fa-chevron-left"></i>
-                             </button>
-                         </div>
-                         <div class="calendar-grid" id="calendarGrid">
-                             <!-- Calendar will be generated here -->
-                         </div>
-                     </div>
+                    <div class="pages-grid" id="pagesGrid">
+                        <!-- Sample Pages -->
+                        <div class="page-card">
+                            <div class="page-header">
+                                <h3>الصفحة الرئيسية</h3>
+                                <span class="page-status published" data-translate="published">منشور</span>
+                            </div>
+                            <div class="page-content">
+                                <p>الصفحة الرئيسية للموقع مع معلومات الشركة والخدمات المقدمة...</p>
+                            </div>
+                            <div class="page-meta">
+                                <span class="page-views"><i class="fas fa-eye"></i> 1,234 <span data-translate="views">مشاهدات</span></span>
+                                <span class="page-date">2024-01-15</span>
+                            </div>
+                            <div class="page-actions">
+                                <button class="btn-icon" title="معاينة" onclick="previewPage(1)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon" title="تعديل" onclick="editPage(1)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="حذف" onclick="deletePage(1)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="page-card">
+                            <div class="page-header">
+                                <h3>من نحن</h3>
+                                <span class="page-status published" data-translate="published">منشور</span>
+                            </div>
+                            <div class="page-content">
+                                <p>صفحة تحتوي على معلومات عن الشركة وتاريخها وإنجازاتها...</p>
+                            </div>
+                            <div class="page-meta">
+                                <span class="page-views"><i class="fas fa-eye"></i> 856 <span data-translate="views">مشاهدات</span></span>
+                                <span class="page-date">2024-01-10</span>
+                            </div>
+                            <div class="page-actions">
+                                <button class="btn-icon" title="معاينة" onclick="previewPage(2)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon" title="تعديل" onclick="editPage(2)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="حذف" onclick="deletePage(2)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="page-card">
+                            <div class="page-header">
+                                <h3>الخدمات</h3>
+                                <span class="page-status draft" data-translate="draft">مسودة</span>
+                            </div>
+                            <div class="page-content">
+                                <p>صفحة تحتوي على قائمة الخدمات المقدمة من الشركة...</p>
+                            </div>
+                            <div class="page-meta">
+                                <span class="page-views"><i class="fas fa-eye"></i> 0 <span data-translate="views">مشاهدات</span></span>
+                                <span class="page-date">2024-01-20</span>
+                            </div>
+                            <div class="page-actions">
+                                <button class="btn-icon" title="معاينة" onclick="previewPage(3)">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon" title="تعديل" onclick="editPage(3)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-icon" title="حذف" onclick="deletePage(3)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </section>
 
-                                 <!-- Payments Section -->
-                 <section id="payments-section" class="dashboard-section">
-                     <div class="section-header">
-                         <h1 data-translate="paymentsTitle">المدفوعات</h1>
-                         <button class="add-btn" onclick="showAddPaymentModal()">
-                             <i class="fas fa-plus"></i>
-                             <span data-translate="addPayment">إضافة دفعة</span>
-                         </button>
-                     </div>
-                     
-                     <div class="payments-overview">
-                         <div class="payment-stat">
-                             <h3 data-translate="totalPayments">إجمالي المدفوعات</h3>
-                             <p class="amount">$125,430</p>
-                         </div>
-                         <div class="payment-stat">
-                             <h3 data-translate="pendingPayments">المدفوعات المعلقة</h3>
-                             <p class="amount pending">$12,450</p>
-                         </div>
-                         <div class="payment-stat">
-                             <h3 data-translate="completedPayments">المدفوعات المكتملة</h3>
-                             <p class="amount completed">$112,980</p>
-                         </div>
-                     </div>
+                <!-- Analytics Section -->
+                <section id="analytics-section" class="dashboard-section">
+                    <div class="section-header">
+                        <h1 data-translate="analyticsTitle">Analytics</h1>
+                        <div class="date-picker">
+                            <input type="date" id="startDate">
+                            <span data-translate="to">إلى</span>
+                            <input type="date" id="endDate">
+                            <button class="apply-btn" data-translate="apply">Apply</button>
+                        </div>
+                    </div>
                     
-                                         <div class="payments-table-container">
-                         <table class="data-table">
-                             <thead>
-                                 <tr>
-                                     <th data-translate="paymentTable.transactionId">رقم العملية</th>
-                                     <th data-translate="paymentTable.customer">العميل</th>
-                                     <th data-translate="paymentTable.amount">المبلغ</th>
-                                     <th data-translate="paymentTable.status">الحالة</th>
-                                     <th data-translate="paymentTable.date">التاريخ</th>
-                                     <th data-translate="paymentTable.actions">الإجراءات</th>
-                                 </tr>
-                             </thead>
-                             <tbody id="paymentsTableBody">
-                                 <!-- Payments data will be loaded here -->
-                             </tbody>
-                         </table>
-                     </div>
+                    <div class="analytics-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="total-visits">18,450</h3>
+                                <p data-translate="totalVisits">Total Visits</p>
+                                <span class="stat-change positive">+12.5%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="unique-visitors">8,234</h3>
+                                <p data-translate="uniqueVisitors">Unique Visitors</p>
+                                <span class="stat-change positive">+8.2%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="avg-session">4:32</h3>
+                                <p data-translate="avgSession">Avg. Session</p>
+                                <span class="stat-change positive">+5.3%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="bounce-rate">23.5%</h3>
+                                <p data-translate="bounceRate">Bounce Rate</p>
+                                <span class="stat-change negative">-2.1%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3 data-translate="siteVisits">Site Visits</h3>
+                            <canvas id="visitsChart"></canvas>
+                        </div>
+                        <div class="analytics-card">
+                            <h3 data-translate="visitSources">Visit Sources</h3>
+                            <canvas id="sourcesChart"></canvas>
+                        </div>
+                    </div>
                 </section>
 
-                                 <!-- Settings Section -->
-                 <section id="settings-section" class="dashboard-section">
-                     <div class="section-header">
-                         <h1 data-translate="settingsTitle">الإعدادات</h1>
-                     </div>
-                     
-                     <div class="settings-grid">
-                         <div class="settings-card">
-                             <h3 data-translate="siteSettings">إعدادات الموقع</h3>
-                             <form class="settings-form">
-                                 <div class="form-group">
-                                     <label data-translate="siteName">اسم الموقع</label>
-                                     <input type="text" value="SkylineWeb" />
-                                 </div>
-                                 <div class="form-group">
-                                     <label data-translate="siteDescription">وصف الموقع</label>
-                                     <textarea>لوحة تحكم حديثة ومتطورة</textarea>
-                                 </div>
-                                 <button type="submit" class="save-btn" data-translate="saveChanges">حفظ التغييرات</button>
-                             </form>
-                         </div>
-                         
-                         <div class="settings-card">
-                             <h3 data-translate="themeSettings">إعدادات الثيم</h3>
-                             <div class="theme-settings">
-                                 <div class="theme-option">
-                                     <label class="theme-toggle">
-                                         <input type="checkbox" id="themeToggle" onchange="toggleTheme()">
-                                         <span class="slider"></span>
-                                         <span class="label" data-translate="darkMode">الوضع الداكن</span>
-                                     </label>
-                                 </div>
-                                 <div class="theme-option">
-                                     <button class="reset-theme-btn" onclick="resetToSystemTheme()">
-                                         <i class="fas fa-sync-alt"></i>
-                                         <span data-translate="resetToSystem">إعادة تعيين إلى ثيم النظام</span>
-                                     </button>
-                                 </div>
-                                 <div class="theme-info">
-                                     <p data-translate="themeInfo">سيتم تطبيق ثيم النظام تلقائياً عند تغيير إعدادات الجهاز</p>
-                                 </div>
-                             </div>
-                         </div>
-                         
-                         <div class="settings-card">
-                             <h3 data-translate="userSettings">إعدادات المستخدم</h3>
-                             <form class="settings-form">
-                                 <div class="form-group">
-                                     <label data-translate="name">الاسم</label>
-                                     <input type="text" value="أحمد محمد" />
-                                 </div>
-                                 <div class="form-group">
-                                     <label data-translate="email">البريد الإلكتروني</label>
-                                     <input type="email" value="ahmed@skylineweb.com" />
-                                 </div>
-                                 <button type="submit" class="save-btn" data-translate="saveChanges">حفظ التغييرات</button>
-                             </form>
-                         </div>
-                     </div>
-                 </section>
+                <!-- Calendar Section -->
+                <section id="calendar-section" class="dashboard-section">
+                    <div class="section-header">
+                        <h1 data-translate="calendarTitle">التقويم</h1>
+                        <button class="add-btn" onclick="showAddEventModal()">
+                            <i class="fas fa-plus"></i>
+                            <span data-translate="addEvent">إضافة حدث</span>
+                        </button>
+                    </div>
+                    
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <button class="calendar-nav" onclick="previousMonth()" data-title="previousMonth" title="الشهر السابق">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <h2 id="currentMonth">أغسطس 2024</h2>
+                            <button class="calendar-nav" onclick="nextMonth()" data-title="nextMonth" title="الشهر التالي">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid">
+                            <!-- Calendar will be generated here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payments Section -->
+                <section id="payments-section" class="dashboard-section">
+                    <div class="section-header">
+                        <h1 data-translate="paymentsTitle">المدفوعات</h1>
+                        <button class="add-btn" onclick="showAddPaymentModal()">
+                            <i class="fas fa-plus"></i>
+                            <span data-translate="addPayment">إضافة دفعة</span>
+                        </button>
+                    </div>
+                    
+                    <div class="payments-overview">
+                        <div class="payment-stat">
+                            <h3 data-translate="totalPayments">إجمالي المدفوعات</h3>
+                            <p class="amount">$125,430</p>
+                        </div>
+                        <div class="payment-stat">
+                            <h3 data-translate="pendingPayments">المدفوعات المعلقة</h3>
+                            <p class="amount pending">$12,450</p>
+                        </div>
+                        <div class="payment-stat">
+                            <h3 data-translate="completedPayments">المدفوعات المكتملة</h3>
+                            <p class="amount completed">$112,980</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payments-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th data-translate="paymentTable.transactionId">رقم العملية</th>
+                                    <th data-translate="paymentTable.customer">العميل</th>
+                                    <th data-translate="paymentTable.amount">المبلغ</th>
+                                    <th data-translate="paymentTable.status">الحالة</th>
+                                    <th data-translate="paymentTable.date">التاريخ</th>
+                                    <th data-translate="paymentTable.actions">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody">
+                                <!-- Payments data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings-section" class="dashboard-section">
+                    <div class="section-header">
+                        <h1 data-translate="settingsTitle">الإعدادات</h1>
+                    </div>
+                    
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3 data-translate="siteSettings">إعدادات الموقع</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label data-translate="siteName">اسم الموقع</label>
+                                    <input type="text" value="SkylineWeb" />
+                                </div>
+                                <div class="form-group">
+                                    <label data-translate="siteDescription">وصف الموقع</label>
+                                    <textarea>لوحة تحكم حديثة ومتطورة</textarea>
+                                </div>
+                                <button type="submit" class="save-btn" data-translate="saveChanges">حفظ التغييرات</button>
+                            </form>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h3 data-translate="themeSettings">إعدادات الثيم</h3>
+                            <div class="theme-settings">
+                                <div class="theme-option">
+                                    <label class="theme-toggle">
+                                        <input type="checkbox" id="themeToggle" onchange="toggleTheme()">
+                                        <span class="slider"></span>
+                                        <span class="label" data-translate="darkMode">الوضع الداكن</span>
+                                    </label>
+                                </div>
+                                <div class="theme-option">
+                                    <button class="reset-theme-btn" onclick="resetToSystemTheme()">
+                                        <i class="fas fa-sync-alt"></i>
+                                        <span data-translate="resetToSystem">إعادة تعيين إلى ثيم النظام</span>
+                                    </button>
+                                </div>
+                                <div class="theme-info">
+                                    <p data-translate="themeInfo">سيتم تطبيق ثيم النظام تلقائياً عند تغيير إعدادات الجهاز</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h3 data-translate="userSettings">إعدادات المستخدم</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label data-translate="name">الاسم</label>
+                                    <input type="text" value="أحمد محمد" />
+                                </div>
+                                <div class="form-group">
+                                    <label data-translate="email">البريد الإلكتروني</label>
+                                    <input type="email" value="ahmed@skylineweb.com" />
+                                </div>
+                                <button type="submit" class="save-btn" data-translate="saveChanges">حفظ التغييرات</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
             </div>
         </main>
 
-                 <!-- Floating AI Chatbot -->
-         <div class="floating-chatbot" id="floatingChatbot">
-             <div class="chatbot-drag-handle" id="chatbotDragHandle">
-                 <div class="chatbot-avatar">
-                     <i class="fas fa-robot"></i>
-                 </div>
-                 <div class="chatbot-info">
-                     <h4 data-translate="smartAssistant">المساعد الذكي</h4>
-                     <p data-translate="connectedNow">متصل الآن</p>
-                 </div>
-                 <div class="chatbot-controls">
-                     <button class="chatbot-toggle" onclick="toggleChatbot()">
-                         <i class="fas fa-chevron-down" id="chatbotToggleIcon"></i>
-                     </button>
-                     <button class="chatbot-close" onclick="closeChatbot()">
-                         <i class="fas fa-times"></i>
-                     </button>
-                 </div>
-             </div>
-             
-             <div class="chatbot-body" id="chatbotBody" style="display: none;">
-                 <div class="chat-messages" id="chatMessages">
-                     <div class="message bot">
-                         <div class="message-content">
-                             <p>مرحباً! كيف يمكنني مساعدتك اليوم؟</p>
-                         </div>
-                         <span class="message-time">الآن</span>
-                     </div>
-                 </div>
-                 
-                 <div class="chat-input">
-                     <input type="text" data-placeholder="typeMessage" placeholder="اكتب رسالتك..." id="chatInput" onkeypress="handleChatInput(event)">
-                     <button onclick="sendMessage()">
-                         <i class="fas fa-paper-plane"></i>
-                     </button>
-                 </div>
-                 
-                 <div class="chat-actions">
-                     <button class="whatsapp-btn" onclick="openWhatsApp()">
-                         <i class="fab fa-whatsapp"></i>
-                         WhatsApp
-                     </button>
-                 </div>
-             </div>
-         </div>
+        <!-- Floating AI Chatbot -->
+        <div class="floating-chatbot" id="floatingChatbot">
+            <div class="chatbot-drag-handle" id="chatbotDragHandle">
+                <div class="chatbot-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="chatbot-info">
+                    <h4 data-translate="smartAssistant">المساعد الذكي</h4>
+                    <p data-translate="connectedNow">متصل الآن</p>
+                </div>
+                <div class="chatbot-controls">
+                    <button class="chatbot-toggle" onclick="toggleChatbot()">
+                        <i class="fas fa-chevron-down" id="chatbotToggleIcon"></i>
+                    </button>
+                    <button class="chatbot-close" onclick="closeChatbot()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="chatbot-body" id="chatbotBody" style="display: none;">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        <div class="message-content">
+                            <p>مرحباً! كيف يمكنني مساعدتك اليوم؟</p>
+                        </div>
+                        <span class="message-time">الآن</span>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" data-placeholder="typeMessage" placeholder="اكتب رسالتك..." id="chatInput" onkeypress="handleChatInput(event)">
+                    <button onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                
+                <div class="chat-actions">
+                    <button class="whatsapp-btn" onclick="openWhatsApp()">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
-         <!-- Floating Demo Button -->
-         <div class="floating-demo-btn" id="floatingDemoBtn">
-             <div class="demo-drag-handle" id="demoDragHandle">
-                 <div class="demo-icon">
-                     <i class="fas fa-rocket"></i>
-                 </div>
-                 <div class="demo-info">
-                     <h4>Demo Mode</h4>
-                     <p>وضع العرض التجريبي</p>
-                 </div>
-                 <div class="demo-controls">
-                     <label class="demo-toggle-switch">
-                         <input type="checkbox" id="demoToggleSwitch" onchange="toggleDemoMode()">
-                         <span class="toggle-slider"></span>
-                     </label>
-                     <button class="demo-close" onclick="closeDemoButton()">
-                         <i class="fas fa-times"></i>
-                     </button>
-                 </div>
-             </div>
-         </div>
+    <!-- Floating Demo Button -->
+    <div class="floating-demo-btn" id="floatingDemoBtn">
+        <div class="demo-drag-handle" id="demoDragHandle">
+            <div class="demo-icon">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <div class="demo-info">
+                <h4>Demo Mode</h4>
+                <p>وضع العرض التجريبي</p>
+            </div>
+            <div class="demo-controls">
+                <label class="demo-toggle-switch">
+                    <input type="checkbox" id="demoToggleSwitch" onchange="toggleDemoMode()">
+                    <span class="toggle-slider"></span>
+                </label>
+                <button class="demo-close" onclick="closeDemoButton()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 
-         <!-- Modals -->
-     <div class="modal-overlay" id="modalOverlay" onclick="closeAllModals()">
-         <div class="modal" id="addUserModal">
-             <div class="modal-header">
-                 <h3 data-translate="addUser">إضافة مستخدم جديد</h3>
-                 <button class="modal-close" onclick="closeModal('addUserModal')">
-                     <i class="fas fa-times"></i>
-                 </button>
-             </div>
-             <div class="modal-body">
-                 <form class="modal-form">
-                     <div class="form-group">
-                         <label data-translate="name">الاسم الكامل</label>
-                         <input type="text" required>
-                     </div>
-                     <div class="form-group">
-                         <label data-translate="email">البريد الإلكتروني</label>
-                         <input type="email" required>
-                     </div>
-                     <div class="form-group">
-                         <label data-translate="userTable.role">الدور</label>
-                         <select required>
-                             <option value="">اختر الدور</option>
-                             <option value="admin" data-translate="manager">مدير</option>
-                             <option value="editor" data-translate="editor">محرر</option>
-                             <option value="user" data-translate="user">مستخدم</option>
-                         </select>
-                     </div>
-                     <div class="form-group">
-                         <label data-translate="password">كلمة المرور</label>
-                         <input type="password" required>
-                     </div>
-                 </form>
-             </div>
-             <div class="modal-footer">
-                 <button class="btn-secondary" onclick="closeModal('addUserModal')" data-translate="cancel">إلغاء</button>
-                 <button class="btn-primary" data-translate="addUser">إضافة المستخدم</button>
-             </div>
-         </div>
-     </div>
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeAllModals()">
+        <!-- Add Page Modal -->
+        <div class="modal" id="addPageModal">
+            <div class="modal-header">
+                <h3 data-translate="addPage">إضافة صفحة جديدة</h3>
+                <button class="modal-close" onclick="closeModal('addPageModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="modal-form" id="addPageForm" onsubmit="addNewPage(event)">
+                    <div class="form-group">
+                        <label data-translate="pageTitle">عنوان الصفحة</label>
+                        <input type="text" id="pageTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="pageSlug">رابط الصفحة</label>
+                        <input type="text" id="pageSlug" name="slug" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="pageContent">محتوى الصفحة</label>
+                        <textarea id="pageContent" name="content" rows="6" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="pageStatus">حالة الصفحة</label>
+                        <select id="pageStatus" name="status" required>
+                            <option value="draft" data-translate="draft">مسودة</option>
+                            <option value="published" data-translate="published">منشور</option>
+                            <option value="private" data-translate="private">خاص</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="pageTemplate">قالب الصفحة</label>
+                        <select id="pageTemplate" name="template">
+                            <option value="default" data-translate="default">افتراضي</option>
+                            <option value="full-width" data-translate="fullWidth">عرض كامل</option>
+                            <option value="sidebar" data-translate="sidebar">شريط جانبي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="pageDescription">وصف الصفحة</label>
+                        <textarea id="pageDescription" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="pageKeywords">الكلمات المفتاحية</label>
+                        <input type="text" id="pageKeywords" name="keywords" placeholder="كلمة1, كلمة2, كلمة3">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('addPageModal')" data-translate="cancel">إلغاء</button>
+                <button class="btn-primary" type="submit" form="addPageForm" data-translate="addPage">إضافة الصفحة</button>
+            </div>
+        </div>
+        
+        <!-- Add User Modal -->
+        <div class="modal" id="addUserModal">
+            <div class="modal-header">
+                <h3 data-translate="addUser">إضافة مستخدم جديد</h3>
+                <button class="modal-close" onclick="closeModal('addUserModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="modal-form" id="addUserForm" onsubmit="addNewUser(event)">
+                    <div class="form-group">
+                        <label data-translate="name">الاسم الكامل</label>
+                        <input type="text" id="userName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="email">البريد الإلكتروني</label>
+                        <input type="email" id="userEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="userTable.role">الدور</label>
+                        <select id="userRole" name="role" required>
+                            <option value="">اختر الدور</option>
+                            <option value="admin" data-translate="manager">مدير</option>
+                            <option value="editor" data-translate="editor">محرر</option>
+                            <option value="user" data-translate="user">مستخدم</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-translate="password">كلمة المرور</label>
+                        <input type="password" id="userPassword" name="password" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('addUserModal')" data-translate="cancel">إلغاء</button>
+                <button class="btn-primary" type="submit" form="addUserForm" data-translate="addUser">إضافة المستخدم</button>
+            </div>
+        </div>
+    </div>
 
     <script src="translations.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

@@ -9,113 +9,26 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="login-container">
-        <!-- Animated Background -->
-        <div class="login-background">
-            <div class="background-pattern"></div>
-            <div class="floating-shapes">
-                <div class="shape shape-1"></div>
-                <div class="shape shape-2"></div>
-                <div class="shape shape-3"></div>
-                <div class="shape shape-4"></div>
-                <div class="shape shape-5"></div>
-            </div>
-        </div>
-        
-        <div class="login-card">
-            <div class="login-header">
-                <div class="header-top">
-                    <div class="logo">
-                        <div class="logo-icon">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <span class="logo-text">SkylineWeb</span>
-                    </div>
-                    
-                    <!-- Language Switcher Integrated -->
-                    <div class="language-switcher">
-                        <button class="lang-btn" onclick="changeLanguage('ar')" data-lang="ar">
-                            <i class="fas fa-globe"></i>
-                            <span>العربية</span>
-                        </button>
-                        <button class="lang-btn" onclick="changeLanguage('en')" data-lang="en">
-                            <i class="fas fa-globe"></i>
-                            <span>English</span>
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="welcome-text">
-                    <h1 data-translate="loginTitle">تسجيل الدخول</h1>
-                    <p data-translate="loginSubtitle">مرحباً بك في لوحة تحكم SkylineWeb</p>
-                </div>
-            </div>
-            
-            <form class="login-form" id="loginForm">
-                <div class="form-group">
-                    <label for="username" data-translate="username">اسم المستخدم</label>
-                    <div class="input-group">
-                        <i class="fas fa-user"></i>
-                        <input type="text" id="username" name="username" required data-placeholder="username" placeholder="أدخل اسم المستخدم">
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <label for="password" data-translate="password">كلمة المرور</label>
-                    <div class="input-group">
-                        <i class="fas fa-lock"></i>
-                        <input type="password" id="password" name="password" required data-placeholder="password" placeholder="أدخل كلمة المرور">
-                        <button type="button" class="password-toggle" onclick="togglePassword()">
-                            <i class="fas fa-eye" id="passwordIcon"></i>
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="form-group">
+    <div class="box">
+        <div class="login">
+            <div class="loginbox">
+                <h2>
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Login
+                </h2>
+                <input type="text" placeholder="Username" id="username">
+                <input type="password" placeholder="Password" id="password">
+                <div class="remember-me">
                     <label class="checkbox-label">
                         <input type="checkbox" id="rememberMe">
                         <span class="checkmark"></span>
-                        <span data-translate="rememberMe">تذكرني</span>
+                        <span>Remember Me</span>
                     </label>
                 </div>
-                
-                <button type="submit" class="login-btn">
-                    <span data-translate="loginButton">تسجيل الدخول</span>
-                    <i class="fas fa-arrow-left"></i>
-                </button>
-            </form>
-            
-            <div class="login-footer">
-                <div class="demo-credentials">
-                    <div class="demo-header">
-                        <i class="fas fa-info-circle"></i>
-                        <h4 data-translate="demoCredentials">بيانات تجريبية</h4>
-                    </div>
-                    <div class="credentials-grid">
-                        <div class="credential-item admin">
-                            <div class="credential-icon">
-                                <i class="fas fa-crown"></i>
-                            </div>
-                            <div class="credential-info">
-                                <strong data-translate="adminCredentials">مدير النظام</strong>
-                                <span>admin / admin123</span>
-                            </div>
-                        </div>
-                        <div class="credential-item user">
-                            <div class="credential-icon">
-                                <i class="fas fa-user"></i>
-                            </div>
-                            <div class="credential-info">
-                                <strong data-translate="userCredentials">مستخدم عادي</strong>
-                                <span>user / user123</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="error-message" id="errorMessage" style="display: none;">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <span id="errorText" data-translate="invalidCredentials">خطأ في اسم المستخدم أو كلمة المرور</span>
+                <input type="submit" value="Sign in" />
+                <div class="group">
+                    <a href="#">Forget Password</a>
+                    <a href="#">Sign up</a>
                 </div>
             </div>
         </div>
