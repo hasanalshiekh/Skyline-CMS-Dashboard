@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - SkylineWeb</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .profile-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1D3FC2 0%, #04215A 25%, #081435 50%, #050C27 75%, #182650 100%);
+            padding: 2rem;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .profile-avatar-large {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            object-fit: cover;
+        }
+        
+        .profile-name {
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-role {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-stat {
+            text-align: center;
+            color: white;
+        }
+        
+        .profile-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+        
+        .profile-stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .profile-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .profile-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .profile-card-title {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .profile-form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .profile-form-label {
+            display: block;
+            color: white;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .profile-form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .profile-form-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .profile-btn {
+            background: linear-gradient(45deg, #22C55E, #8B5CF6);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .profile-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
+        }
+        
+        .profile-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .profile-btn.danger {
+            background: linear-gradient(45deg, #ef4444, #dc2626);
+        }
+        
+        .profile-activity {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .profile-activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .profile-activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .profile-activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #22C55E, #8B5CF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .profile-activity-content {
+            flex: 1;
+        }
+        
+        .profile-activity-title {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        
+        .profile-activity-time {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .profile-security-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .profile-security-item:last-child {
+            border-bottom: none;
+        }
+        
+        .profile-security-info {
+            flex: 1;
+        }
+        
+        .profile-security-title {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        
+        .profile-security-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .profile-security-toggle {
+            position: relative;
+            width: 50px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-security-toggle.active {
+            background: #22C55E;
+        }
+        
+        .profile-security-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 21px;
+            height: 21px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-security-toggle.active::after {
+            right: 27px;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .profile-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .profile-container {
+                padding: 1rem;
+            }
+            
+            .back-btn {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <button class="back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-right"></i>
+            العودة
+        </button>
+        
+        <div class="profile-header">
+            <img src="https://via.placeholder.com/150" alt="Profile" class="profile-avatar-large">
+            <h1 class="profile-name">أحمد محمد</h1>
+            <p class="profile-role">مدير النظام</p>
+            
+            <div class="profile-stats">
+                <div class="profile-stat">
+                    <div class="profile-stat-value">156</div>
+                    <div class="profile-stat-label">المشاريع</div>
+                </div>
+                <div class="profile-stat">
+                    <div class="profile-stat-value">2,847</div>
+                    <div class="profile-stat-label">المستخدمين</div>
+                </div>
+                <div class="profile-stat">
+                    <div class="profile-stat-value">89,234</div>
+                    <div class="profile-stat-label">المشاهدات</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="profile-content">
+            <!-- Personal Information -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">
+                    <i class="fas fa-user"></i>
+                    المعلومات الشخصية
+                </h2>
+                
+                <div class="profile-form-group">
+                    <label class="profile-form-label">الاسم الكامل</label>
+                    <input type="text" class="profile-form-input" value="أحمد محمد علي">
+                </div>
+                
+                <div class="profile-form-group">
+                    <label class="profile-form-label">البريد الإلكتروني</label>
+                    <input type="email" class="profile-form-input" value="ahmed@skylineweb.com">
+                </div>
+                
+                <div class="profile-form-group">
+                    <label class="profile-form-label">رقم الهاتف</label>
+                    <input type="tel" class="profile-form-input" value="+966 50 123 4567">
+                </div>
+                
+                <div class="profile-form-group">
+                    <label class="profile-form-label">الموقع</label>
+                    <input type="text" class="profile-form-input" value="الرياض، المملكة العربية السعودية">
+                </div>
+                
+                <div class="profile-form-group">
+                    <label class="profile-form-label">نبذة شخصية</label>
+                    <textarea class="profile-form-input" rows="4" placeholder="اكتب نبذة عن نفسك...">مدير نظام محترف مع خبرة 8 سنوات في إدارة المشاريع التقنية وتطوير الحلول الرقمية.</textarea>
+                </div>
+                
+                <button class="profile-btn">
+                    <i class="fas fa-save"></i>
+                    حفظ التغييرات
+                </button>
+            </div>
+            
+            <!-- Account Settings -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">
+                    <i class="fas fa-cog"></i>
+                    إعدادات الحساب
+                </h2>
+                
+                <div class="profile-form-group">
+                    <label class="profile-form-label">اسم المستخدم</label>
+                    <input type="text" class="profile-form-input" value="ahmed_admin">
+                </div>
+                
+                <div class="profile-form-group">
+                    <label class="profile-form-label">كلمة المرور الحالية</label>
+                    <input type="password" class="profile-form-input" placeholder="أدخل كلمة المرور الحالية">
+                </div>
+                
+                <div class="profile-form-group">
+                    <label class="profile-form-label">كلمة المرور الجديدة</label>
+                    <input type="password" class="profile-form-input" placeholder="أدخل كلمة المرور الجديدة">
+                </div>
+                
+                <div class="profile-form-group">
+                    <label class="profile-form-label">تأكيد كلمة المرور</label>
+                    <input type="password" class="profile-form-input" placeholder="أعد إدخال كلمة المرور الجديدة">
+                </div>
+                
+                <button class="profile-btn">
+                    <i class="fas fa-key"></i>
+                    تغيير كلمة المرور
+                </button>
+            </div>
+            
+            <!-- Security Settings -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">
+                    <i class="fas fa-shield-alt"></i>
+                    إعدادات الأمان
+                </h2>
+                
+                <div class="profile-security-item">
+                    <div class="profile-security-info">
+                        <div class="profile-security-title">المصادقة الثنائية</div>
+                        <div class="profile-security-description">تفعيل المصادقة الثنائية لحماية حسابك</div>
+                    </div>
+                    <div class="profile-security-toggle active"></div>
+                </div>
+                
+                <div class="profile-security-item">
+                    <div class="profile-security-info">
+                        <div class="profile-security-title">إشعارات تسجيل الدخول</div>
+                        <div class="profile-security-description">استلام إشعارات عند تسجيل الدخول من جهاز جديد</div>
+                    </div>
+                    <div class="profile-security-toggle active"></div>
+                </div>
+                
+                <div class="profile-security-item">
+                    <div class="profile-security-info">
+                        <div class="profile-security-title">جلسات نشطة</div>
+                        <div class="profile-security-description">إدارة الجلسات النشطة على الأجهزة الأخرى</div>
+                    </div>
+                    <button class="profile-btn secondary" style="width: auto; padding: 0.5rem 1rem;">
+                        <i class="fas fa-eye"></i>
+                        عرض
+                    </button>
+                </div>
+                
+                <div class="profile-security-item">
+                    <div class="profile-security-info">
+                        <div class="profile-security-title">حذف الحساب</div>
+                        <div class="profile-security-description">حذف الحساب نهائياً (لا يمكن التراجع)</div>
+                    </div>
+                    <button class="profile-btn danger" style="width: auto; padding: 0.5rem 1rem;">
+                        <i class="fas fa-trash"></i>
+                        حذف
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="profile-card">
+                <h2 class="profile-card-title">
+                    <i class="fas fa-history"></i>
+                    النشاطات الحديثة
+                </h2>
+                
+                <ul class="profile-activity">
+                    <li class="profile-activity-item">
+                        <div class="profile-activity-icon">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </div>
+                        <div class="profile-activity-content">
+                            <div class="profile-activity-title">تسجيل الدخول</div>
+                            <div class="profile-activity-time">منذ 5 دقائق</div>
+                        </div>
+                    </li>
+                    
+                    <li class="profile-activity-item">
+                        <div class="profile-activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="profile-activity-content">
+                            <div class="profile-activity-title">إضافة مستخدم جديد</div>
+                            <div class="profile-activity-time">منذ ساعة</div>
+                        </div>
+                    </li>
+                    
+                    <li class="profile-activity-item">
+                        <div class="profile-activity-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="profile-activity-content">
+                            <div class="profile-activity-title">إنشاء صفحة جديدة</div>
+                            <div class="profile-activity-time">منذ 3 ساعات</div>
+                        </div>
+                    </li>
+                    
+                    <li class="profile-activity-item">
+                        <div class="profile-activity-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="profile-activity-content">
+                            <div class="profile-activity-title">تحديث التحليلات</div>
+                            <div class="profile-activity-time">منذ يوم</div>
+                        </div>
+                    </li>
+                    
+                    <li class="profile-activity-item">
+                        <div class="profile-activity-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="profile-activity-content">
+                            <div class="profile-activity-title">تحديث الإعدادات</div>
+                            <div class="profile-activity-time">منذ يومين</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Toggle security settings
+        document.querySelectorAll('.profile-security-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+        
+        // Go back function
+        function goBack() {
+            window.history.back();
+        }
+        
+        // Form submission
+        document.querySelectorAll('.profile-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.textContent.includes('حفظ')) {
+                    e.preventDefault();
+                    alert('تم حفظ التغييرات بنجاح!');
+                } else if (this.textContent.includes('حذف')) {
+                    e.preventDefault();
+                    if (confirm('هل أنت متأكد من حذف الحساب؟ هذا الإجراء لا يمكن التراجع عنه.')) {
+                        alert('تم حذف الحساب بنجاح!');
+                        window.location.href = 'login.html';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المساعدة والدعم - SkylineWeb</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .help-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1D3FC2 0%, #04215A 25%, #081435 50%, #050C27 75%, #182650 100%);
+            padding: 2rem;
+        }
+        
+        .help-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .help-title {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .help-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+        }
+        
+        .help-search {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+        
+        .help-search-input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .help-search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .help-search-btn {
+            position: absolute;
+            left: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(45deg, #22C55E, #8B5CF6);
+            border: none;
+            color: white;
+            padding: 0.8rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .help-search-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .help-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .help-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .help-section-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .faq-question {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            color: #22C55E;
+        }
+        
+        .faq-answer {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            display: none;
+            padding-top: 0.5rem;
+        }
+        
+        .faq-answer.active {
+            display: block;
+        }
+        
+        .faq-toggle {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-toggle.active {
+            transform: rotate(180deg);
+        }
+        
+        .contact-methods {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-method:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #22C55E, #8B5CF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-title {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        
+        .contact-details {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        .contact-btn {
+            background: linear-gradient(45deg, #22C55E, #8B5CF6);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .contact-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .troubleshooting-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .troubleshooting-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .troubleshooting-item:last-child {
+            border-bottom: none;
+        }
+        
+        .troubleshooting-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .troubleshooting-content {
+            flex: 1;
+        }
+        
+        .troubleshooting-title {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        
+        .troubleshooting-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        .help-btn {
+            background: linear-gradient(45deg, #22C55E, #8B5CF6);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .help-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .help-container {
+                padding: 1rem;
+            }
+            
+            .help-title {
+                font-size: 2rem;
+            }
+            
+            .help-content {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .back-btn {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="help-container">
+        <button class="back-btn" onclick="goBack()">
+            <i class="fas fa-arrow-right"></i>
+            العودة
+        </button>
+        
+        <div class="help-header">
+            <h1 class="help-title">المساعدة والدعم</h1>
+            <p class="help-subtitle">نحن هنا لمساعدتك في حل أي مشكلة تواجهها</p>
+        </div>
+        
+        <div class="help-search">
+            <input type="text" class="help-search-input" placeholder="ابحث في الأسئلة الشائعة...">
+            <button class="help-search-btn">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+        
+        <div class="help-content">
+            <!-- FAQ Section -->
+            <div class="help-section">
+                <h2 class="help-section-title">
+                    <i class="fas fa-question-circle"></i>
+                    الأسئلة الشائعة
+                </h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        كيف يمكنني إضافة مستخدم جديد؟
+                        <button class="faq-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-answer">
+                        يمكنك إضافة مستخدم جديد من خلال الذهاب إلى قسم "المستخدمين" ثم الضغط على زر "إضافة مستخدم" وملء النموذج بالمعلومات المطلوبة.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        كيف يمكنني تغيير كلمة المرور؟
+                        <button class="faq-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-answer">
+                        يمكنك تغيير كلمة المرور من خلال الذهاب إلى "الإعدادات" ثم "الملف الشخصي" وإدخال كلمة المرور الحالية والجديدة.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        كيف يمكنني تصدير التقارير؟
+                        <button class="faq-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-answer">
+                        يمكنك تصدير التقارير من صفحة "التقارير" باختيار التقرير المطلوب والضغط على أيقونة التصدير (PDF أو Excel).
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        كيف يمكنني إدارة الصفحات؟
+                        <button class="faq-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-answer">
+                        يمكنك إدارة الصفحات من قسم "الصفحات" حيث يمكنك إضافة صفحات جديدة، تعديل الصفحات الموجودة، أو حذفها.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        كيف يمكنني تفعيل المصادقة الثنائية؟
+                        <button class="faq-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="faq-answer">
+                        يمكنك تفعيل المصادقة الثنائية من خلال الذهاب إلى "الإعدادات" ثم "الأمان" وتفعيل خيار المصادقة الثنائية.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Section -->
+            <div class="help-section">
+                <h2 class="help-section-title">
+                    <i class="fas fa-headset"></i>
+                    تواصل معنا
+                </h2>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-title">البريد الإلكتروني</div>
+                            <div class="contact-details">support@skylineweb.com</div>
+                        </div>
+                        <button class="contact-btn" onclick="sendEmail()">
+                            <i class="fas fa-paper-plane"></i>
+                            إرسال
+                        </button>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-title">WhatsApp</div>
+                            <div class="contact-details">+966 50 123 4567</div>
+                        </div>
+                        <button class="contact-btn" onclick="openWhatsApp()">
+                            <i class="fab fa-whatsapp"></i>
+                            محادثة
+                        </button>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-title">الهاتف</div>
+                            <div class="contact-details">+966 11 123 4567</div>
+                        </div>
+                        <button class="contact-btn" onclick="callSupport()">
+                            <i class="fas fa-phone"></i>
+                            اتصال
+                        </button>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-title">الدردشة المباشرة</div>
+                            <div class="contact-details">متاحة 24/7</div>
+                        </div>
+                        <button class="contact-btn" onclick="startChat()">
+                            <i class="fas fa-comments"></i>
+                            بدء الدردشة
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Troubleshooting Section -->
+            <div class="help-section">
+                <h2 class="help-section-title">
+                    <i class="fas fa-tools"></i>
+                    حل المشاكل الشائعة
+                </h2>
+                
+                <ul class="troubleshooting-list">
+                    <li class="troubleshooting-item">
+                        <div class="troubleshooting-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="troubleshooting-content">
+                            <div class="troubleshooting-title">نسيت كلمة المرور</div>
+                            <div class="troubleshooting-description">استخدم خيار "نسيت كلمة المرور" في صفحة تسجيل الدخول</div>
+                        </div>
+                        <button class="help-btn" onclick="resetPassword()">
+                            <i class="fas fa-key"></i>
+                            إعادة تعيين
+                        </button>
+                    </li>
+                    
+                    <li class="troubleshooting-item">
+                        <div class="troubleshooting-icon">
+                            <i class="fas fa-user-slash"></i>
+                        </div>
+                        <div class="troubleshooting-content">
+                            <div class="troubleshooting-title">حساب معلق</div>
+                            <div class="troubleshooting-description">تواصل مع الدعم الفني لإعادة تفعيل حسابك</div>
+                        </div>
+                        <button class="help-btn" onclick="reactivateAccount()">
+                            <i class="fas fa-user-check"></i>
+                            إعادة تفعيل
+                        </button>
+                    </li>
+                    
+                    <li class="troubleshooting-item">
+                        <div class="troubleshooting-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div class="troubleshooting-content">
+                            <div class="troubleshooting-title">مشكلة في التصدير</div>
+                            <div class="troubleshooting-description">تأكد من أن المتصفح محدث وامنح الأذونات المطلوبة</div>
+                        </div>
+                        <button class="help-btn" onclick="fixExport()">
+                            <i class="fas fa-wrench"></i>
+                            إصلاح
+                        </button>
+                    </li>
+                    
+                    <li class="troubleshooting-item">
+                        <div class="troubleshooting-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="troubleshooting-content">
+                            <div class="troubleshooting-title">الرسوم البيانية لا تظهر</div>
+                            <div class="troubleshooting-description">تأكد من تفعيل JavaScript في المتصفح</div>
+                        </div>
+                        <button class="help-btn" onclick="fixCharts()">
+                            <i class="fas fa-chart-bar"></i>
+                            إصلاح
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Quick Actions Section -->
+            <div class="help-section">
+                <h2 class="help-section-title">
+                    <i class="fas fa-bolt"></i>
+                    إجراءات سريعة
+                </h2>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-title">دليل المستخدم</div>
+                            <div class="contact-details">دليل شامل لاستخدام النظام</div>
+                        </div>
+                        <button class="contact-btn" onclick="openUserGuide()">
+                            <i class="fas fa-external-link-alt"></i>
+                            فتح
+                        </button>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-title">فيديوهات تعليمية</div>
+                            <div class="contact-details">شروحات مرئية للميزات</div>
+                        </div>
+                        <button class="contact-btn" onclick="openVideos()">
+                            <i class="fas fa-play"></i>
+                            مشاهدة
+                        </button>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-title">الإبلاغ عن خطأ</div>
+                            <div class="contact-details">بلغنا عن أي مشكلة تواجهها</div>
+                        </div>
+                        <button class="contact-btn" onclick="reportBug()">
+                            <i class="fas fa-bug"></i>
+                            إبلاغ
+                        </button>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-title">اقتراح ميزة</div>
+                            <div class="contact-details">اقترح ميزات جديدة للنظام</div>
+                        </div>
+                        <button class="contact-btn" onclick="suggestFeature()">
+                            <i class="fas fa-plus"></i>
+                            اقتراح
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Toggle FAQ answers
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            
+            answer.classList.toggle('active');
+            toggle.classList.toggle('active');
+        }
+        
+        // Go back function
+        function goBack() {
+            window.history.back();
+        }
+        
+        // Contact functions
+        function sendEmail() {
+            window.location.href = 'mailto:support@skylineweb.com?subject=طلب مساعدة';
+        }
+        
+        function openWhatsApp() {
+            window.open('https://wa.me/966501234567?text=مرحباً، أحتاج مساعدة', '_blank');
+        }
+        
+        function callSupport() {
+            window.location.href = 'tel:+966111234567';
+        }
+        
+        function startChat() {
+            alert('جاري بدء الدردشة المباشرة...');
+        }
+        
+        // Troubleshooting functions
+        function resetPassword() {
+            window.location.href = 'login.html#forgot-password';
+        }
+        
+        function reactivateAccount() {
+            alert('سيتم التواصل معك قريباً لإعادة تفعيل حسابك');
+        }
+        
+        function fixExport() {
+            alert('جاري فحص وإصلاح مشاكل التصدير...');
+        }
+        
+        function fixCharts() {
+            alert('جاري إعادة تحميل الرسوم البيانية...');
+            location.reload();
+        }
+        
+        // Quick actions functions
+        function openUserGuide() {
+            window.open('https://docs.skylineweb.com', '_blank');
+        }
+        
+        function openVideos() {
+            window.open('https://youtube.com/skylineweb', '_blank');
+        }
+        
+        function reportBug() {
+            alert('سيتم فتح نموذج الإبلاغ عن الأخطاء...');
+        }
+        
+        function suggestFeature() {
+            alert('سيتم فتح نموذج اقتراح الميزات...');
+        }
+        
+        // Search functionality
+        document.querySelector('.help-search-input').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SkylineWeb - Mobile Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Mobile-specific styles */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1D3FC2 0%, #04215A 25%, #081435 50%, #050C27 75%, #182650 100%);
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .mobile-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Mobile Header */
+        .mobile-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .mobile-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .mobile-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        /* Mobile Navigation */
+        .mobile-nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 1rem;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .mobile-nav-list {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .mobile-nav-item {
+            flex-shrink: 0;
+        }
+        
+        .mobile-nav-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            min-width: 80px;
+        }
+        
+        .mobile-nav-link.active {
+            background: linear-gradient(45deg, #22C55E, #8B5CF6);
+            transform: scale(1.05);
+        }
+        
+        .mobile-nav-link i {
+            font-size: 1.2rem;
+        }
+        
+        .mobile-nav-link span {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Mobile Content */
+        .mobile-content {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+        
+        .mobile-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .mobile-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Mobile Cards */
+        .mobile-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-card-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .mobile-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .mobile-stat {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-stat-value {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+        
+        .mobile-stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile Charts */
+        .mobile-chart-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .mobile-chart-title {
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        /* Mobile Tables */
+        .mobile-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .mobile-table th,
+        .mobile-table td {
+            padding: 0.8rem;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .mobile-table th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+        }
+        
+        /* Mobile Forms */
+        .mobile-form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .mobile-form-label {
+            display: block;
+            color: white;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .mobile-form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .mobile-form-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .mobile-btn-primary {
+            background: linear-gradient(45deg, #22C55E, #8B5CF6);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .mobile-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
+        }
+        
+        /* Mobile Calendar */
+        .mobile-calendar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1rem;
+        }
+        
+        .mobile-calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .mobile-calendar-title {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .mobile-calendar-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .mobile-calendar-btn {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .mobile-calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.3rem;
+        }
+        
+        .mobile-calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-calendar-day:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .mobile-calendar-day.today {
+            background: linear-gradient(45deg, #22C55E, #8B5CF6);
+        }
+        
+        .mobile-calendar-day.other-month {
+            opacity: 0.3;
+        }
+        
+        /* Mobile Notifications */
+        .mobile-notification {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #22C55E;
+        }
+        
+        .mobile-notification-title {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .mobile-notification-message {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile Bottom Navigation */
+        .mobile-bottom-nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 0.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-bottom-nav-list {
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .mobile-bottom-nav-item {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .mobile-bottom-nav-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+            padding: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-bottom-nav-link.active {
+            color: white;
+        }
+        
+        .mobile-bottom-nav-link i {
+            font-size: 1.2rem;
+        }
+        
+        .mobile-bottom-nav-link span {
+            font-size: 0.7rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .mobile-stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-nav-link {
+                min-width: 70px;
+                padding: 0.6rem 0.8rem;
+            }
+            
+            .mobile-nav-link span {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <div class="mobile-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>SkylineWeb</span>
+            </div>
+            <div class="mobile-actions">
+                <button class="mobile-btn" onclick="toggleNotifications()">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <button class="mobile-btn" onclick="toggleTheme()">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav">
+            <ul class="mobile-nav-list">
+                <li class="mobile-nav-item">
+                    <a href="#dashboard" class="mobile-nav-link active" onclick="showMobileSection('dashboard')">
+                        <i class="fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#analytics" class="mobile-nav-link" onclick="showMobileSection('analytics')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>التحليلات</span>
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#users" class="mobile-nav-link" onclick="showMobileSection('users')">
+                        <i class="fas fa-users"></i>
+                        <span>المستخدمين</span>
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#pages" class="mobile-nav-link" onclick="showMobileSection('pages')">
+                        <i class="fas fa-file-alt"></i>
+                        <span>الصفحات</span>
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#calendar" class="mobile-nav-link" onclick="showMobileSection('calendar')">
+                        <i class="fas fa-calendar"></i>
+                        <span>التقويم</span>
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#settings" class="mobile-nav-link" onclick="showMobileSection('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Mobile Content -->
+        <main class="mobile-content">
+            <!-- Dashboard Section -->
+            <section id="mobile-dashboard" class="mobile-section active">
+                <div class="mobile-card">
+                    <h2 class="mobile-card-title">
+                        <i class="fas fa-tachometer-alt"></i>
+                        لوحة التحكم
+                    </h2>
+                    
+                    <div class="mobile-stats-grid">
+                        <div class="mobile-stat">
+                            <div class="mobile-stat-value">2,847</div>
+                            <div class="mobile-stat-label">المستخدمين</div>
+                        </div>
+                        <div class="mobile-stat">
+                            <div class="mobile-stat-value">$45,231</div>
+                            <div class="mobile-stat-label">الإيرادات</div>
+                        </div>
+                        <div class="mobile-stat">
+                            <div class="mobile-stat-value">89,234</div>
+                            <div class="mobile-stat-label">المشاهدات</div>
+                        </div>
+                        <div class="mobile-stat">
+                            <div class="mobile-stat-value">23.5%</div>
+                            <div class="mobile-stat-label">معدل النمو</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mobile-card">
+                    <h3 class="mobile-card-title">
+                        <i class="fas fa-bell"></i>
+                        الإشعارات الحديثة
+                    </h3>
+                    
+                    <div class="mobile-notification">
+                        <div class="mobile-notification-title">مستخدم جديد انضم</div>
+                        <div class="mobile-notification-message">أحمد محمد انضم إلى النظام منذ 5 دقائق</div>
+                    </div>
+                    
+                    <div class="mobile-notification">
+                        <div class="mobile-notification-title">تقرير جديد متاح</div>
+                        <div class="mobile-notification-message">تقرير المبيعات الشهري جاهز للعرض</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Analytics Section -->
+            <section id="mobile-analytics" class="mobile-section">
+                <div class="mobile-card">
+                    <h2 class="mobile-card-title">
+                        <i class="fas fa-chart-line"></i>
+                        التحليلات
+                    </h2>
+                    
+                    <div class="mobile-stats-grid">
+                        <div class="mobile-stat">
+                            <div class="mobile-stat-value">18,450</div>
+                            <div class="mobile-stat-label">إجمالي الزيارات</div>
+                        </div>
+                        <div class="mobile-stat">
+                            <div class="mobile-stat-value">8,234</div>
+                            <div class="mobile-stat-label">الزوار الفريدون</div>
+                        </div>
+                        <div class="mobile-stat">
+                            <div class="mobile-stat-value">4:32</div>
+                            <div class="mobile-stat-label">متوسط الجلسة</div>
+                        </div>
+                        <div class="mobile-stat">
+                            <div class="mobile-stat-value">23.5%</div>
+                            <div class="mobile-stat-label">معدل الارتداد</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mobile-chart-container">
+                        <h3 class="mobile-chart-title">زيارات الموقع</h3>
+                        <canvas id="mobileVisitsChart" width="300" height="200"></canvas>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Users Section -->
+            <section id="mobile-users" class="mobile-section">
+                <div class="mobile-card">
+                    <h2 class="mobile-card-title">
+                        <i class="fas fa-users"></i>
+                        إدارة المستخدمين
+                    </h2>
+                    
+                    <button class="mobile-btn-primary" onclick="showAddUserModal()">
+                        <i class="fas fa-plus"></i>
+                        إضافة مستخدم جديد
+                    </button>
+                    
+                    <div style="margin-top: 1rem; overflow-x: auto;">
+                        <table class="mobile-table">
+                            <thead>
+                                <tr>
+                                    <th>المستخدم</th>
+                                    <th>الدور</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>أحمد محمد</td>
+                                    <td>مدير</td>
+                                    <td>نشط</td>
+                                </tr>
+                                <tr>
+                                    <td>فاطمة علي</td>
+                                    <td>محرر</td>
+                                    <td>نشط</td>
+                                </tr>
+                                <tr>
+                                    <td>محمد حسن</td>
+                                    <td>مستخدم</td>
+                                    <td>معلق</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Pages Section -->
+            <section id="mobile-pages" class="mobile-section">
+                <div class="mobile-card">
+                    <h2 class="mobile-card-title">
+                        <i class="fas fa-file-alt"></i>
+                        إدارة الصفحات
+                    </h2>
+                    
+                    <button class="mobile-btn-primary" onclick="showAddPageModal()">
+                        <i class="fas fa-plus"></i>
+                        إضافة صفحة جديدة
+                    </button>
+                    
+                    <div style="margin-top: 1rem;">
+                        <div class="mobile-notification">
+                            <div class="mobile-notification-title">الصفحة الرئيسية</div>
+                            <div class="mobile-notification-message">منشور - 1,234 مشاهدات</div>
+                        </div>
+                        
+                        <div class="mobile-notification">
+                            <div class="mobile-notification-title">من نحن</div>
+                            <div class="mobile-notification-message">منشور - 856 مشاهدات</div>
+                        </div>
+                        
+                        <div class="mobile-notification">
+                            <div class="mobile-notification-title">الخدمات</div>
+                            <div class="mobile-notification-message">مسودة - 0 مشاهدات</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Calendar Section -->
+            <section id="mobile-calendar" class="mobile-section">
+                <div class="mobile-card">
+                    <h2 class="mobile-card-title">
+                        <i class="fas fa-calendar"></i>
+                        التقويم
+                    </h2>
+                    
+                    <div class="mobile-calendar">
+                        <div class="mobile-calendar-header">
+                            <h3 class="mobile-calendar-title">أغسطس 2024</h3>
+                            <div class="mobile-calendar-nav">
+                                <button class="mobile-calendar-btn">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                <button class="mobile-calendar-btn">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mobile-calendar-grid" id="mobileCalendarGrid">
+                            <!-- Calendar will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Settings Section -->
+            <section id="mobile-settings" class="mobile-section">
+                <div class="mobile-card">
+                    <h2 class="mobile-card-title">
+                        <i class="fas fa-cog"></i>
+                        الإعدادات
+                    </h2>
+                    
+                    <div class="mobile-form-group">
+                        <label class="mobile-form-label">اسم الموقع</label>
+                        <input type="text" class="mobile-form-input" value="SkylineWeb">
+                    </div>
+                    
+                    <div class="mobile-form-group">
+                        <label class="mobile-form-label">البريد الإلكتروني</label>
+                        <input type="email" class="mobile-form-input" value="admin@skylineweb.com">
+                    </div>
+                    
+                    <div class="mobile-form-group">
+                        <label class="mobile-form-label">الوضع الداكن</label>
+                        <button class="mobile-btn-primary" onclick="toggleTheme()">
+                            <i class="fas fa-moon"></i>
+                            تبديل الثيم
+                        </button>
+                    </div>
+                    
+                    <div class="mobile-form-group">
+                        <button class="mobile-btn-primary" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            تسجيل الخروج
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Mobile Bottom Navigation -->
+        <nav class="mobile-bottom-nav">
+            <ul class="mobile-bottom-nav-list">
+                <li class="mobile-bottom-nav-item">
+                    <a href="#dashboard" class="mobile-bottom-nav-link active" onclick="showMobileSection('dashboard')">
+                        <i class="fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li class="mobile-bottom-nav-item">
+                    <a href="#analytics" class="mobile-bottom-nav-link" onclick="showMobileSection('analytics')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>التحليلات</span>
+                    </a>
+                </li>
+                <li class="mobile-bottom-nav-item">
+                    <a href="#users" class="mobile-bottom-nav-link" onclick="showMobileSection('users')">
+                        <i class="fas fa-users"></i>
+                        <span>المستخدمين</span>
+                    </a>
+                </li>
+                <li class="mobile-bottom-nav-item">
+                    <a href="#settings" class="mobile-bottom-nav-link" onclick="showMobileSection('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    
+    <script src="translations.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Mobile navigation functionality
+        function showMobileSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.mobile-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById('mobile-' + sectionName);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('.mobile-nav-link, .mobile-bottom-nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Add active class to clicked links
+            const clickedLinks = document.querySelectorAll(`[onclick*="${sectionName}"]`);
+            clickedLinks.forEach(link => {
+                link.classList.add('active');
+            });
+        }
+        
+        // Initialize mobile calendar
+        function initializeMobileCalendar() {
+            const calendarGrid = document.getElementById('mobileCalendarGrid');
+            const days = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+            
+            // Add day headers
+            days.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'mobile-calendar-day';
+                dayHeader.textContent = day;
+                dayHeader.style.fontWeight = '600';
+                calendarGrid.appendChild(dayHeader);
+            });
+            
+            // Add calendar days
+            for (let i = 1; i <= 31; i++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'mobile-calendar-day';
+                dayElement.textContent = i;
+                
+                if (i === 15) {
+                    dayElement.classList.add('today');
+                }
+                
+                calendarGrid.appendChild(dayElement);
+            }
+        }
+        
+        // Initialize mobile chart
+        function initializeMobileChart() {
+            const ctx = document.getElementById('mobileVisitsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'],
+                    datasets: [{
+                        label: 'الزيارات',
+                        data: [1200, 1900, 3000, 5000, 2000, 3000],
+                        borderColor: '#22C55E',
+                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.8)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.8)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Theme toggle
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+        }
+        
+        // Notifications toggle
+        function toggleNotifications() {
+            alert('الإشعارات: 3 إشعارات جديدة');
+        }
+        
+        // Logout function
+        function logout() {
+            if (confirm('هل تريد تسجيل الخروج؟')) {
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMobileCalendar();
+            initializeMobileChart();
+        });
+    </script>
+</body>
+</html>
+
